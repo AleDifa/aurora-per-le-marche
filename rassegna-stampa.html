@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rassegna stampa – Aurora per le Marche</title>
+  <meta name="description" content="Rassegna stampa di Aurora per le Marche: gli articoli dei giornali e delle testate online che parlano della nostra associazione e delle nostre iniziative nelle Marche.">
+  <link rel="canonical" href="https://www.auroraperlemarche.eu/rassegna-stampa.html">
+  <link rel="icon" type="image/x-icon" href="/img/logo-aurora-per-le-marche.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #2563c7;
+      --blue-dark: #1e4fa3;
+      --pink: #e8417a;
+      --text: #111827;
+      --muted: #6b7280;
+      --rose: #ef5b06;
+      --dark: #111827;
+      --mid: #374151;
+      --gradient: linear-gradient(135deg, #e8417a 0%, #2563c7 100%);
+    }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body { font-family: 'Jost', sans-serif; background: linear-gradient(160deg, #eff6ff 0%, #fdf2f7 20%, #ffffff 45%, #f9f6ff 70%, #f7f4f0 100%); background-repeat: no-repeat; min-height: 100vh; color: var(--text); }
+    img { max-width: 100%; display: block; }
+
+    /* NAVBAR (identica a index.html / style.css) */
+    .navbar { position: sticky; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; height: 70px; padding: 1rem 2rem; background: rgba(255,255,255,.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(232,65,122,.15); }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-circle { width: 44px; height: 44px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-circle img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+    .nav-brand { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; line-height: 1.2; color: var(--dark); }
+    .nav-brand span { display: block; font-family: 'Jost', sans-serif; font-weight: 400; font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--rose); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { position: relative; text-decoration: none; color: var(--mid); font-weight: 500; font-size: .9rem; letter-spacing: .5px; transition: color .2s; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--gradient); border-radius: 2px; transform: scaleX(0); transition: transform .2s; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--rose); }
+    .nav-links a:hover::after, .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
+    .menu-toggle { display: none; background: transparent; border: none; cursor: pointer; padding: 0; }
+
+    /* HERO */
+    .press-hero { text-align: center; padding: 56px 20px 0; }
+    .press-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 900; color: var(--dark); }
+    .press-hero h1 em { color: var(--blue); }
+    .breadcrumb { margin-top: 10px; font-size: .85rem; color: var(--muted); }
+    .breadcrumb a { color: var(--blue); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* GRID */
+    .press-intro { max-width: 760px; margin: 24px auto 0; padding: 0 20px; text-align: center; color: var(--muted); line-height: 1.7; }
+    .press-grid { max-width: 1200px; margin: 0 auto; padding: 40px 20px 80px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .press-card { background: #fff; box-shadow: 0 2px 14px rgba(0,0,0,.12); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .press-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.16); }
+    .press-thumb { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #eef2f8; }
+    .press-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .press-thumb img.press-logo { object-fit: contain; background: #fff; padding: 12px; }
+    .press-card:hover .press-thumb img { transform: scale(1.04); }
+    .press-body { padding: 24px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .press-source { font-size: .72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--pink); }
+    .press-title { font-size: 1rem; font-weight: 700; line-height: 1.45; }
+    .press-title a { color: #2f4f86; text-decoration: none; }
+    .press-title a:hover { color: var(--blue); }
+    .press-date { font-size: .78rem; color: var(--muted); }
+    .press-more { margin-top: auto; padding-top: 8px; font-size: .8rem; color: #2f4f86; text-decoration: none; font-weight: 500; }
+    .press-more:hover { color: var(--pink); }
+
+    /* FOOTER */
+    .site-footer { background: #111827; color: #9ca3af; padding: 60px 48px 30px; font-size: .9rem; }
+    .footer-container { max-width: 1200px; margin: 0 auto 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; }
+    .footer-col h4 { color: #fff; font-size: 1.1rem; margin-bottom: 16px; }
+    .footer-col p { line-height: 1.6; margin-bottom: 12px; }
+    .footer-col a { color: #9ca3af; text-decoration: none; }
+    .footer-col a:hover { color: var(--pink); }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); text-align: center; font-size: .85rem; color: #6b7280; }
+
+    @media (max-width: 900px) {
+      .press-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .navbar { padding: 0 16px; }
+      .menu-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; width: 44px; height: 44px; z-index: 1002; -webkit-tap-highlight-color: transparent; }
+      .menu-toggle .bar { width: 25px; height: 3px; background: var(--text); border-radius: 2px; transition: .3s; }
+      .menu-toggle.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+      .menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+      .menu-toggle.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+      .nav-links { position: absolute; top: 70px; left: 0; width: 100%; z-index: 1001; flex-direction: column; align-items: stretch; gap: 0; background: #fff; max-height: calc(100vh - 70px); overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,.08); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .3s, visibility .3s, transform .3s; }
+      .nav-links.active { opacity: 1; visibility: visible; transform: none; }
+      .nav-links li { border-bottom: 1px solid rgba(0,0,0,.06); }
+      .nav-links a { display: block; padding: 1.1rem 1.5rem; text-transform: uppercase; font-size: .95rem; font-weight: 600; letter-spacing: 1.5px; color: var(--dark); }
+      .nav-links a:hover, .nav-links a[aria-current="page"] { background: rgba(232,65,122,.04); color: var(--rose); }
+      .nav-links a::after { display: none; }
+      .site-footer { padding: 40px 20px 20px; }
+    }
+    @media (max-width: 600px) {
+      .press-grid { grid-template-columns: 1fr; padding: 28px 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" aria-label="Navigazione principale">
+    <a href="index.html" class="nav-logo" aria-label="Aurora per le Marche – Home">
+      <div class="logo-circle" aria-hidden="true"><img src="img/aurora_per_le_marche_logo.jpg" alt=""></div>
+      <div class="nav-brand">Aurora <span>per le Marche</span></div>
+    </a>
+    <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#valori">Valori</a></li>
+      <li><a href="siamo-favorevoli-a.html">Siamo favorevoli a</a></li>
+      <li><a href="index.html#direttivo">Direttivo</a></li>
+      <li><a href="index.html#attivita">Attività</a></li>
+      <li><a href="index.html#conosciamoci">Conosciamoci</a></li>
+      <li><a href="rassegna-stampa.html" aria-current="page">Rassegna stampa</a></li>
+      <li><a href="index.html#live">Live YouTube</a></li>
+      <li><a href="index.html#contatti">Contatti</a></li>
+    </ul>
+  </nav>
+
+  <header class="press-hero">
+    <h1>Rassegna <em>stampa</em></h1>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> » Rassegna stampa</nav>
+  </header>
+
+  <main>
+    <p class="press-intro">
+      Dicono di noi: gli articoli dei giornali e delle testate online che hanno raccontato le denunce, le prese di posizione e le iniziative di <strong>Aurora per le Marche</strong>.
+    </p>
+
+    <section class="press-grid" aria-label="Articoli che citano Aurora per le Marche">
+      <article class="press-card">
+        <a href="https://radicalimarche.it/campagne/oltre-quelle-mura" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img class="press-logo" src="img/press/radicali-oltre-quelle-mura.png" alt="Radicali Marche: Oltre quelle mura: una raccolta di beni per le persone detenute nel carcere di Montacuto" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">Radicali Marche</span>
+          <h2 class="press-title"><a href="https://radicalimarche.it/campagne/oltre-quelle-mura" target="_blank" rel="noopener noreferrer">Oltre quelle mura: una raccolta di beni per le persone detenute nel carcere di Montacuto</a></h2>
+          <span class="press-date">Campagna di Natale</span>
+          <a href="https://radicalimarche.it/campagne/oltre-quelle-mura" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+      <article class="press-card">
+        <a href="https://www.ilrestodelcarlino.it/pesaro/cronaca/suicidio-assistito-raccolta-firme-mozioni-7b4841b2" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img src="img/press/carlino-suicidio-assistito.jpg" alt="Il Resto del Carlino: Suicidio assistito: raccolta firme, mozioni e due incontri letterari" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">Il Resto del Carlino</span>
+          <h2 class="press-title"><a href="https://www.ilrestodelcarlino.it/pesaro/cronaca/suicidio-assistito-raccolta-firme-mozioni-7b4841b2" target="_blank" rel="noopener noreferrer">Suicidio assistito: raccolta firme, mozioni e due incontri letterari</a></h2>
+          <span class="press-date">20 Novembre 2026</span>
+          <a href="https://www.ilrestodelcarlino.it/pesaro/cronaca/suicidio-assistito-raccolta-firme-mozioni-7b4841b2" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+      <article class="press-card">
+        <a href="https://www.vivereancona.it/2026/11/16/lunione-europea-e-la-difesa-comune-evento-alle-muse-lassociazione-aurora-per-le-marche-aderisce-a-spazio-pubblico/210121/" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img src="img/press/vivereancona-muse.jpg" alt="Vivere Ancona: “L&#x27;Unione Europea e la difesa comune”: evento alle Muse. L&#x27;Associazione Aurora per le Marche aderisce a Spazio Pubblico" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">Vivere Ancona</span>
+          <h2 class="press-title"><a href="https://www.vivereancona.it/2026/11/16/lunione-europea-e-la-difesa-comune-evento-alle-muse-lassociazione-aurora-per-le-marche-aderisce-a-spazio-pubblico/210121/" target="_blank" rel="noopener noreferrer">“L'Unione Europea e la difesa comune”: evento alle Muse. L'Associazione Aurora per le Marche aderisce a Spazio Pubblico</a></h2>
+          <span class="press-date">16 Novembre 2026</span>
+          <a href="https://www.vivereancona.it/2026/11/16/lunione-europea-e-la-difesa-comune-evento-alle-muse-lassociazione-aurora-per-le-marche-aderisce-a-spazio-pubblico/210121/" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+      <article class="press-card">
+        <a href="https://www.anconatoday.it/politica/associazione-aurora-per-le-marche-spazio-pubblico-pina-picierno-martina-bonci-ancona.html" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img src="img/press/anconatoday-spazio-pubblico.jpg" alt="AnconaToday: Associazione Aurora per le Marche entra ufficialmente in Spazio Pubblico e Pina Picierno arriva ad Ancona" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">AnconaToday</span>
+          <h2 class="press-title"><a href="https://www.anconatoday.it/politica/associazione-aurora-per-le-marche-spazio-pubblico-pina-picierno-martina-bonci-ancona.html" target="_blank" rel="noopener noreferrer">Associazione Aurora per le Marche entra ufficialmente in Spazio Pubblico e Pina Picierno arriva ad Ancona</a></h2>
+          <span class="press-date">10 Novembre 2026</span>
+          <a href="https://www.anconatoday.it/politica/associazione-aurora-per-le-marche-spazio-pubblico-pina-picierno-martina-bonci-ancona.html" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+      <article class="press-card">
+        <a href="https://www.cronacheancona.it/2026/11/10/ad-ancona-arriva-spazio-pubblico-pina-picierno-lo-tiene-a-battesimo/635223/" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img src="img/press/cronacheancona-picierno.jpg" alt="Cronache Ancona: Ad Ancona arriva Spazio Pubblico, Pina Picierno lo tiene a battesimo" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">Cronache Ancona</span>
+          <h2 class="press-title"><a href="https://www.cronacheancona.it/2026/11/10/ad-ancona-arriva-spazio-pubblico-pina-picierno-lo-tiene-a-battesimo/635223/" target="_blank" rel="noopener noreferrer">Ad Ancona arriva Spazio Pubblico, Pina Picierno lo tiene a battesimo</a></h2>
+          <span class="press-date">10 Novembre 2026</span>
+          <a href="https://www.cronacheancona.it/2026/11/10/ad-ancona-arriva-spazio-pubblico-pina-picierno-lo-tiene-a-battesimo/635223/" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+      <article class="press-card">
+        <a href="https://www.vocemisena.it/save-oleshky-mobilitazioni-diverse-citta-italiane-ancona/" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img src="img/press/vocemisena-save-oleshky.jpeg" alt="La Voce Misena: Save Oleshky: mobilitazioni in diverse città italiane, tra cui Ancona" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">La Voce Misena</span>
+          <h2 class="press-title"><a href="https://www.vocemisena.it/save-oleshky-mobilitazioni-diverse-citta-italiane-ancona/" target="_blank" rel="noopener noreferrer">Save Oleshky: mobilitazioni in diverse città italiane, tra cui Ancona</a></h2>
+          <span class="press-date">10 Ottobre 2026</span>
+          <a href="https://www.vocemisena.it/save-oleshky-mobilitazioni-diverse-citta-italiane-ancona/" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+      <article class="press-card">
+        <a href="https://www.articolo21.org/2026/10/anna-politkovskaja-la-difficile-sfida-della-stampa-libera-un-dibattito-a-filottrano-an/" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img src="img/press/articolo21-politkovskaja.jpg" alt="Articolo21: Anna Politkovskaja. La difficile sfida della stampa libera. Un dibattito a Filottrano (AN)" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">Articolo21</span>
+          <h2 class="press-title"><a href="https://www.articolo21.org/2026/10/anna-politkovskaja-la-difficile-sfida-della-stampa-libera-un-dibattito-a-filottrano-an/" target="_blank" rel="noopener noreferrer">Anna Politkovskaja. La difficile sfida della stampa libera. Un dibattito a Filottrano (AN)</a></h2>
+          <span class="press-date">8 Ottobre 2026</span>
+          <a href="https://www.articolo21.org/2026/10/anna-politkovskaja-la-difficile-sfida-della-stampa-libera-un-dibattito-a-filottrano-an/" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+      <article class="press-card">
+        <a href="https://www.ansa.it/marche/notizie/2026/09/07/aurora-per-le-marche-aderisce-a-spazio-pubblico-di-picierno_85cd6283-fff3-47c5-9b06-474259196d0d.html" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img src="img/press/ansa-spazio-pubblico.jpg" alt="ANSA: &#x27;Aurora per le Marche&#x27; aderisce a Spazio Pubblico di Picierno" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">ANSA</span>
+          <h2 class="press-title"><a href="https://www.ansa.it/marche/notizie/2026/09/07/aurora-per-le-marche-aderisce-a-spazio-pubblico-di-picierno_85cd6283-fff3-47c5-9b06-474259196d0d.html" target="_blank" rel="noopener noreferrer">'Aurora per le Marche' aderisce a Spazio Pubblico di Picierno</a></h2>
+          <span class="press-date">7 Settembre 2026</span>
+          <a href="https://www.ansa.it/marche/notizie/2026/09/07/aurora-per-le-marche-aderisce-a-spazio-pubblico-di-picierno_85cd6283-fff3-47c5-9b06-474259196d0d.html" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+      <article class="press-card">
+        <a href="https://insiemeperucraina.it/35-anni-di-indipendenza-ucraina" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img src="img/press/insiemeperucraina-35-anni.jpg" alt="Insieme per Ucraina: Ancona, 35 anni di indipendenza ucraina: una bandiera di 15 metri per proteggere il cielo" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">Insieme per Ucraina</span>
+          <h2 class="press-title"><a href="https://insiemeperucraina.it/35-anni-di-indipendenza-ucraina" target="_blank" rel="noopener noreferrer">Ancona, 35 anni di indipendenza ucraina: una bandiera di 15 metri per proteggere il cielo</a></h2>
+          <span class="press-date">23 Agosto 2026</span>
+          <a href="https://insiemeperucraina.it/35-anni-di-indipendenza-ucraina" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+      <article class="press-card">
+        <a href="https://youtvrs.it/choc-settico-70enne-per-48-ore-in-barella-al-pronto-soccorso/" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img src="img/press/youtvrs-choc-settico.jpg" alt="Youtvrs: Choc settico, 70enne per 48 ore in barella al pronto soccorso" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">Youtvrs</span>
+          <h2 class="press-title"><a href="https://youtvrs.it/choc-settico-70enne-per-48-ore-in-barella-al-pronto-soccorso/" target="_blank" rel="noopener noreferrer">Choc settico, 70enne per 48 ore in barella al pronto soccorso</a></h2>
+          <span class="press-date">22 Maggio 2026</span>
+          <a href="https://youtvrs.it/choc-settico-70enne-per-48-ore-in-barella-al-pronto-soccorso/" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+      <article class="press-card">
+        <a href="https://picchionews.it/sanita/lo-choc-settico-e-l-attesa-infinita-oltre-48-ore-in-barella-prima-del-ricovero-la-denuncia-di-aurora" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img src="img/press/picchionews-choc-settico.jpg" alt="Picchio News: “Lo choc settico e l&#x27;attesa infinita. Oltre 48 ore in barella prima del ricovero”: la denuncia di Aurora" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">Picchio News</span>
+          <h2 class="press-title"><a href="https://picchionews.it/sanita/lo-choc-settico-e-l-attesa-infinita-oltre-48-ore-in-barella-prima-del-ricovero-la-denuncia-di-aurora" target="_blank" rel="noopener noreferrer">“Lo choc settico e l'attesa infinita. Oltre 48 ore in barella prima del ricovero”: la denuncia di Aurora</a></h2>
+          <span class="press-date">22 Maggio 2026</span>
+          <a href="https://picchionews.it/sanita/lo-choc-settico-e-l-attesa-infinita-oltre-48-ore-in-barella-prima-del-ricovero-la-denuncia-di-aurora" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+      <article class="press-card">
+        <a href="https://www.viveremarche.it/2026/05/22/civitanova-48-ore-su-una-barella-in-pronto-soccorso-con-uno-shock-settico-aurora-ennesimo-caso-di-malasanit-marchigiana/88427/" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img src="img/press/viveremarche-civitanova.jpg" alt="Vivere Marche: Civitanova: 48 ore su una barella in pronto soccorso con uno shock settico. Aurora: “Ennesimo caso di malasanità marchigiana”" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">Vivere Marche</span>
+          <h2 class="press-title"><a href="https://www.viveremarche.it/2026/05/22/civitanova-48-ore-su-una-barella-in-pronto-soccorso-con-uno-shock-settico-aurora-ennesimo-caso-di-malasanit-marchigiana/88427/" target="_blank" rel="noopener noreferrer">Civitanova: 48 ore su una barella in pronto soccorso con uno shock settico. Aurora: “Ennesimo caso di malasanità marchigiana”</a></h2>
+          <span class="press-date">22 Maggio 2026</span>
+          <a href="https://www.viveremarche.it/2026/05/22/civitanova-48-ore-su-una-barella-in-pronto-soccorso-con-uno-shock-settico-aurora-ennesimo-caso-di-malasanit-marchigiana/88427/" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+      <article class="press-card">
+        <a href="https://www.liberioltreleillusioni.it/eventi/evento/difesa-della-presenza" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img src="img/press/liberioltre-difesa-presenza.jpg" alt="Liberi oltre le illusioni: Difesa della presenza" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">Liberi oltre le illusioni</span>
+          <h2 class="press-title"><a href="https://www.liberioltreleillusioni.it/eventi/evento/difesa-della-presenza" target="_blank" rel="noopener noreferrer">Difesa della presenza</a></h2>
+          <span class="press-date">22 Febbraio 2026</span>
+          <a href="https://www.liberioltreleillusioni.it/eventi/evento/difesa-della-presenza" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+      <article class="press-card">
+        <a href="https://www.ilcittadinodirecanati.it/notizie-recanati/94496-anche-l-associazione-aurora-per-le-marche-contro-l-iniziativa-al-liceo-leopardi-sull-ucraina-sbilamciata-verso-la-russa" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img src="img/anche-l-associazione-aurora-per-le-marche-contro-l-iniziativa-al-liceo-leopardi-sull-ucraina-sbilamciata-verso-la-russa.avif" alt="Il Cittadino di Recanati: Anche l&#x27;associazione Aurora per le Marche contro l&#x27;iniziativa al Liceo Leopardi sull&#x27;Ucraina sbilanciata verso la Russia" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">Il Cittadino di Recanati</span>
+          <h2 class="press-title"><a href="https://www.ilcittadinodirecanati.it/notizie-recanati/94496-anche-l-associazione-aurora-per-le-marche-contro-l-iniziativa-al-liceo-leopardi-sull-ucraina-sbilamciata-verso-la-russa" target="_blank" rel="noopener noreferrer">Anche l'associazione Aurora per le Marche contro l'iniziativa al Liceo Leopardi sull'Ucraina sbilanciata verso la Russia</a></h2>
+          <span class="press-date">12 Febbraio 2026</span>
+          <a href="https://www.ilcittadinodirecanati.it/notizie-recanati/94496-anche-l-associazione-aurora-per-le-marche-contro-l-iniziativa-al-liceo-leopardi-sull-ucraina-sbilamciata-verso-la-russa" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+      <article class="press-card">
+        <a href="https://radioerre.media/2026/02/11/anche-aurora-per-le-marche-chiede-spiegazioni-per-levento-svoltosi-al-liceo-di-recanati/" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img src="img/press/radioerre-liceo-recanati.jpg" alt="Radio Erre: Anche “Aurora per le Marche” chiede spiegazioni per l&#x27;evento svoltosi al Liceo di Recanati" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">Radio Erre</span>
+          <h2 class="press-title"><a href="https://radioerre.media/2026/02/11/anche-aurora-per-le-marche-chiede-spiegazioni-per-levento-svoltosi-al-liceo-di-recanati/" target="_blank" rel="noopener noreferrer">Anche “Aurora per le Marche” chiede spiegazioni per l'evento svoltosi al Liceo di Recanati</a></h2>
+          <span class="press-date">11 Febbraio 2026</span>
+          <a href="https://radioerre.media/2026/02/11/anche-aurora-per-le-marche-chiede-spiegazioni-per-levento-svoltosi-al-liceo-di-recanati/" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+      <article class="press-card">
+        <a href="https://www.rainews.it/tgr/marche/video/2026/01/ancona-in-piazza-per-liran-cafba354-6b45-4b60-a1f3-100099b4bd2e.html" target="_blank" rel="noopener noreferrer" class="press-thumb" tabindex="-1" aria-hidden="true">
+          <img src="img/press/rainews-iran.png" alt="TGR Marche – RaiNews: Ancona in piazza per l&#x27;Iran contro la repressione degli ayatollah" loading="lazy" width="400" height="260">
+        </a>
+        <div class="press-body">
+          <span class="press-source">TGR Marche – RaiNews</span>
+          <h2 class="press-title"><a href="https://www.rainews.it/tgr/marche/video/2026/01/ancona-in-piazza-per-liran-cafba354-6b45-4b60-a1f3-100099b4bd2e.html" target="_blank" rel="noopener noreferrer">Ancona in piazza per l'Iran contro la repressione degli ayatollah</a></h2>
+          <span class="press-date">26 Gennaio 2026</span>
+          <a href="https://www.rainews.it/tgr/marche/video/2026/01/ancona-in-piazza-per-liran-cafba354-6b45-4b60-a1f3-100099b4bd2e.html" target="_blank" rel="noopener noreferrer" class="press-more">Leggi di più »</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>Aurora per le Marche</h4>
+        <p>Associazione attiva sul territorio marchigiano per promuovere cultura civica, dibattito pubblico e partecipazione attiva dei cittadini.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Link Rapidi</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="attivita.html">Attività</a></li>
+          <li><a href="rassegna-stampa.html">Rassegna stampa</a></li>
+          <li><a href="index.html#foto">Foto</a></li>
+          <li><a href="index.html#contatti">Contatti</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Seguici sui Social</h4>
+        <p><a href="https://www.facebook.com/auroraperlermarche" target="_blank" rel="noopener noreferrer">Aurora per le Marche</a></p>
+        <p><a href="https://www.instagram.com/aurora_per_le_marche" target="_blank" rel="noopener noreferrer">@aurora_per_le_marche</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Aurora per le Marche. Tutti i diritti riservati.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('.menu-toggle');
+      var menu = document.querySelector('.nav-links');
+      if (!btn || !menu) return;
+      function setOpen(open) {
+        menu.classList.toggle('active', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      btn.addEventListener('click', function () { setOpen(!menu.classList.contains('active')); });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    })();
+  </script>
+</body>
+</html>

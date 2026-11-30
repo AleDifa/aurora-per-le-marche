@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siamo favorevoli a – Aurora per le Marche</title>
+  <meta name="description" content="Le posizioni di Aurora per le Marche: nucleare pulito, Unione Europea e NATO, Stati Uniti d'Europa, femminismo, diritti civili, diritto all'abitare.">
+  <link rel="canonical" href="https://www.auroraperlemarche.eu/siamo-favorevoli-a.html">
+  <link rel="icon" type="image/x-icon" href="/img/logo-aurora-per-le-marche.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #2563c7;
+      --blue-dark: #1e4fa3;
+      --pink: #e8417a;
+      --text: #111827;
+      --muted: #6b7280;
+      --rose: #ef5b06;
+      --dark: #111827;
+      --mid: #374151;
+      --gradient: linear-gradient(135deg, #e8417a 0%, #2563c7 100%);
+    }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body { font-family: 'Jost', sans-serif; background: linear-gradient(160deg, #eff6ff 0%, #fdf2f7 20%, #ffffff 45%, #f9f6ff 70%, #f7f4f0 100%); background-repeat: no-repeat; min-height: 100vh; color: var(--text); }
+    img { max-width: 100%; display: block; }
+
+    /* NAVBAR (identica a index.html / style.css) */
+    .navbar { position: sticky; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; height: 70px; padding: 1rem 2rem; background: rgba(255,255,255,.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(232,65,122,.15); }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-circle { width: 44px; height: 44px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-circle img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+    .nav-brand { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; line-height: 1.2; color: var(--dark); }
+    .nav-brand span { display: block; font-family: 'Jost', sans-serif; font-weight: 400; font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--rose); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { position: relative; text-decoration: none; color: var(--mid); font-weight: 500; font-size: .9rem; letter-spacing: .5px; transition: color .2s; }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--gradient); border-radius: 2px; transform: scaleX(0); transition: transform .2s; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--rose); }
+    .nav-links a:hover::after, .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
+    .menu-toggle { display: none; background: transparent; border: none; cursor: pointer; padding: 0; }
+
+    /* HERO */
+    .press-hero { text-align: center; padding: 56px 20px 0; }
+    .press-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 900; color: var(--dark); }
+    .press-hero h1 em { color: var(--blue); }
+    .breadcrumb { margin-top: 10px; font-size: .85rem; color: var(--muted); }
+    .breadcrumb a { color: var(--blue); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* LISTA */
+    .pro-intro { max-width: 760px; margin: 24px auto 0; padding: 0 20px; text-align: center; color: var(--muted); line-height: 1.7; }
+    .pro-list { max-width: 1000px; margin: 0 auto; padding: 40px 20px 80px; list-style: none; counter-reset: pro; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .pro-item { counter-increment: pro; position: relative; background: #fff; border-radius: 16px; padding: 28px 26px 26px 84px; box-shadow: 0 2px 14px rgba(0,0,0,.08); border: 1px solid rgba(232,65,122,.1); transition: transform .2s, box-shadow .2s; }
+    .pro-item:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,.12); }
+    .pro-item::before { content: counter(pro, decimal-leading-zero); position: absolute; left: 24px; top: 24px; width: 44px; height: 44px; border-radius: 50%; background: var(--gradient); color: #fff; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
+    .pro-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .pro-item h2 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--dark); margin-bottom: 8px; }
+    .pro-item p { color: var(--mid); line-height: 1.6; }
+    .pro-cta { text-align: center; padding: 0 20px 80px; }
+    .pro-cta a { display: inline-flex; align-items: center; gap: .5rem; background: #25D366; color: #fff; padding: .8rem 1.6rem; border-radius: 50px; font-weight: 600; text-decoration: none; }
+    .pro-cta p { margin-bottom: 16px; color: var(--mid); }
+
+    /* FOOTER */
+    .site-footer { background: #111827; color: #9ca3af; padding: 60px 48px 30px; font-size: .9rem; }
+    .footer-container { max-width: 1200px; margin: 0 auto 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; }
+    .footer-col h4 { color: #fff; font-size: 1.1rem; margin-bottom: 16px; }
+    .footer-col p { line-height: 1.6; margin-bottom: 12px; }
+    .footer-col a { color: #9ca3af; text-decoration: none; }
+    .footer-col a:hover { color: var(--pink); }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); text-align: center; font-size: .85rem; color: #6b7280; }
+
+    @media (max-width: 900px) {
+      .navbar { padding: 0 16px; }
+      .menu-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; width: 44px; height: 44px; z-index: 1002; -webkit-tap-highlight-color: transparent; }
+      .menu-toggle .bar { width: 25px; height: 3px; background: var(--text); border-radius: 2px; transition: .3s; }
+      .menu-toggle.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+      .menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+      .menu-toggle.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+      .nav-links { position: absolute; top: 70px; left: 0; width: 100%; z-index: 1001; flex-direction: column; align-items: stretch; gap: 0; background: #fff; max-height: calc(100vh - 70px); overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,.08); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .3s, visibility .3s, transform .3s; }
+      .nav-links.active { opacity: 1; visibility: visible; transform: none; }
+      .nav-links li { border-bottom: 1px solid rgba(0,0,0,.06); }
+      .nav-links a { display: block; padding: 1.1rem 1.5rem; text-transform: uppercase; font-size: .95rem; font-weight: 600; letter-spacing: 1.5px; color: var(--dark); }
+      .nav-links a:hover, .nav-links a[aria-current="page"] { background: rgba(232,65,122,.04); color: var(--rose); }
+      .nav-links a::after { display: none; }
+      .site-footer { padding: 40px 20px 20px; }
+    }
+    @media (max-width: 600px) {
+      .pro-list { grid-template-columns: 1fr; padding: 28px 16px 60px; gap: 16px; }
+      .pro-item { padding: 22px 18px 20px 72px; }
+      .pro-item::before { left: 16px; top: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" aria-label="Navigazione principale">
+    <a href="index.html" class="nav-logo" aria-label="Aurora per le Marche – Home">
+      <div class="logo-circle" aria-hidden="true"><img src="img/aurora_per_le_marche_logo.jpg" alt=""></div>
+      <div class="nav-brand">Aurora <span>per le Marche</span></div>
+    </a>
+    <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#valori">Valori</a></li>
+      <li><a href="siamo-favorevoli-a.html" aria-current="page">Siamo favorevoli a</a></li>
+      <li><a href="index.html#direttivo">Direttivo</a></li>
+      <li><a href="index.html#attivita">Attività</a></li>
+      <li><a href="index.html#conosciamoci">Conosciamoci</a></li>
+      <li><a href="rassegna-stampa.html">Rassegna stampa</a></li>
+      <li><a href="index.html#live">Live YouTube</a></li>
+      <li><a href="index.html#contatti">Contatti</a></li>
+    </ul>
+  </nav>
+
+  <header class="press-hero">
+    <h1>Siamo <em>favorevoli</em> a</h1>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a> » Siamo favorevoli a</nav>
+  </header>
+
+  <main>
+    <p class="pro-intro">Le posizioni che <strong>Aurora per le Marche</strong> sostiene e porta avanti sul territorio e nel dibattito pubblico.</p>
+
+    <ol class="pro-list">
+      <li class="pro-item">
+        <h2>Nucleare pulito</h2>
+        <p>Per una transizione energetica basata sulla scienza, sicura e orientata all'indipendenza strategica.</p>
+      </li>
+      <li class="pro-item">
+        <h2>Unione Europea e NATO</h2>
+        <p>Difesa del diritto internazionale, dell'alleanza euroatlantica e della libertà dell'Ucraina.</p>
+      </li>
+      <li class="pro-item">
+        <h2>Stati Uniti d'Europa</h2>
+        <p>Per un'Unione federale forte, superando i veti e l'unanimità per contare davvero a livello globale.</p>
+      </li>
+      <li class="pro-item">
+        <h2>Femminismo</h2>
+        <p>Diritti delle donne, parità di genere, diritto effettivo all'aborto, parità salariale e di carriera.</p>
+      </li>
+      <li class="pro-item">
+        <h2>Diritti</h2>
+        <p>Ampliare i diritti civili, estensione del matrimonio egualitario, adozioni a coppie dello stesso sesso, diritti LGBTQIA+, eutanasia, legge regionale sul fine vita.</p>
+      </li>
+      <li class="pro-item">
+        <h2>Diritto all'abitare</h2>
+        <p>Accesso a un alloggio dignitoso, contrasto alla precarietà abitativa, canoni sostenibili e tutela delle fasce vulnerabili.</p>
+      </li>
+      <li class="pro-item">
+        <h2>Diritti civili e libertà individuali</h2>
+        <p>Per una società aperta, plurale, inclusiva e fondata sull'uguaglianza effettiva dei diritti.</p>
+      </li>
+    </ol>
+
+    <div class="pro-cta">
+      <p>Ti rispecchi in queste posizioni?</p>
+      <a href="https://wa.me/393312227574" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>Aurora per le Marche</h4>
+        <p>Associazione attiva sul territorio marchigiano per promuovere cultura civica, dibattito pubblico e partecipazione attiva dei cittadini.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Link Rapidi</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="siamo-favorevoli-a.html">Siamo favorevoli a</a></li>
+          <li><a href="attivita.html">Attività</a></li>
+          <li><a href="rassegna-stampa.html">Rassegna stampa</a></li>
+          <li><a href="index.html#foto">Foto</a></li>
+          <li><a href="index.html#contatti">Contatti</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Seguici sui Social</h4>
+        <p><a href="https://www.facebook.com/auroraperlermarche" target="_blank" rel="noopener noreferrer">Aurora per le Marche</a></p>
+        <p><a href="https://www.instagram.com/aurora_per_le_marche" target="_blank" rel="noopener noreferrer">@aurora_per_le_marche</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Aurora per le Marche. Tutti i diritti riservati.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.querySelector('.menu-toggle');
+      var menu = document.querySelector('.nav-links');
+      if (!btn || !menu) return;
+      function setOpen(open) {
+        menu.classList.toggle('active', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+      btn.addEventListener('click', function () { setOpen(!menu.classList.contains('active')); });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    })();
+  </script>
+</body>
+</html>

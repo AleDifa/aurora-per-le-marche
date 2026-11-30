@@ -220,14 +220,20 @@ body {
   font-weight: 600;
   letter-spacing: 2px;
   text-transform: uppercase;
+  font-family: 'Jost', sans-serif;
+  line-height: 1.4;
 }
 
-.hero-tag::before {
-  content: '✦';
-  font-size: 10px;
+.hero-kicker {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--blue);
 }
 
-h1 {
+.hero-title {
   font-family: 'Playfair Display', serif;
   font-size: clamp(2rem, 5.2vw, 4.2rem);
   font-weight: 900;
@@ -237,7 +243,8 @@ h1 {
   white-space: nowrap;
 }
 
-h1 em {
+
+.hero-title em {
   font-style: italic;
   background: var(--gradient);
   -webkit-background-clip: text;
@@ -351,7 +358,7 @@ h1 em {
 }
 
 /* 1. Europa: blu UE con stelle */
-.value-pill:nth-child(1)::before {
+.value-pill.vp-1::before {
   background-color: #003399;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFCC00' fill-opacity='0.5' d='M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z'/%3E%3C/svg%3E");
   background-repeat: repeat;
@@ -359,12 +366,12 @@ h1 em {
 }
 
 /* 2. Ucraina: blu e giallo */
-.value-pill:nth-child(2)::before {
+.value-pill.vp-2::before {
   background: linear-gradient(to bottom, #005BBB 50%, #FFD700 50%);
 }
 
 /* 3. Diritti civili: arcobaleno */
-.value-pill:nth-child(3)::before {
+.value-pill.vp-3::before {
   background: linear-gradient(to bottom, #ef4444, #f97316, #eab308, #22c55e, #3b82f6, #a855f7);
 }
 
