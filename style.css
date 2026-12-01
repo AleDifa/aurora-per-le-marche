@@ -180,11 +180,11 @@ body {
 }
 
 .orb2 {
-  width: 400px;
+  width: 850px;
   height: 400px;
   background: var(--blue);
   bottom: 276px;
-  left: 6%;
+  left: 13%;
   animation-delay: 3s;
 }
 
@@ -454,10 +454,24 @@ h2 em {
 /* ---------- 5. DIRETTIVO ---------- */
 .board-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
   max-width: 1200px;
   margin: 0 auto;
+}
+
+/* Tablet: 2 per riga (2+2, mai 3+1) */
+@media (max-width: 1000px) {
+  .board-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile: 1 per riga */
+@media (max-width: 600px) {
+  .board-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .board-card {
