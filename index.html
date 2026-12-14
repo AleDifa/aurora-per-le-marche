@@ -4,58 +4,125 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="icon" type="image/x-icon" href="/img/logo-aurora-per-le-marche.ico">
-  <link rel="shortcut icon" href="/img/logo-aurora-per-le-marche.ico">
+  <link rel="icon" href="/img/logo-aurora-per-le-marche.ico" sizes="48x48">
+  <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#2563c7">
 
   <!-- SEO -->
-  <title>Aurora per le Marche – Associazione Culturale Ancona | Europa, Diritti e Ucraina</title>
-  <meta name="description" content="Associazione culturale e politica di ispirazione liberale e progressista ad Ancona e nelle Marche. Promuoviamo federalismo europeo, supporto all'Ucraina, diritti civili e democrazia.">
-  <meta name="keywords" content="associazione culturale Ancona, associazione culturale Marche, federalismo europeo Marche, supporto Ucraina Ancona, diritti civili Marche, centrosinistra liberale Ancona, Aurora Marche, Renew Europe">
+  <title>Aurora per le Marche – Associazione liberale ad Ancona</title>
+  <meta name="description" content="Associazione liberale di centrosinistra ad Ancona: Stati Uniti d'Europa, sostegno all'Ucraina e diritti civili. Eventi, dibattiti e come iscriversi.">
   <meta name="author" content="Aurora per le Marche">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.auroraperlemarche.eu/">
 
-  <!-- Open Graph -->
+  <!-- Open Graph / anteprime social -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="Aurora per le Marche">
-  <meta property="og:title" content="Aurora per le Marche – Associazione Culturale Ancona">
-  <meta property="og:description" content="Associazione liberale e progressista nelle Marche. Ci battiamo per l'Europa, i diritti civili e il supporto all'Ucraina ad Ancona e in tutta la regione.">
+  <meta property="og:title" content="Aurora per le Marche – Associazione liberale ad Ancona">
+  <meta property="og:description" content="Stati Uniti d'Europa, sostegno all'Ucraina, diritti civili e sociali: dibattiti ed eventi ad Ancona e nelle Marche.">
   <meta property="og:url" content="https://www.auroraperlemarche.eu/">
-  <meta property="og:image" content="https://www.auroraperlemarche.eu/og-image.jpg">
+  <meta property="og:image" content="https://www.auroraperlemarche.eu/img/og-aurora-per-le-marche.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Aurora per le Marche – Associazione Culturale">
+  <meta property="og:image:alt" content="Logo di Aurora per le Marche – Ancona, Marche">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Dati strutturati -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Aurora per le Marche",
-    "alternateName": "Associazione Aurora Marche",
-    "description": "Associazione culturale e politica nelle Marche di ispirazione liberale e progressista che promuove il federalismo europeo, i diritti civili, la libertà e il supporto all'Ucraina.",
-    "url": "https://www.auroraperlemarche.eu/",
-    "logo": "https://www.auroraperlemarche.eu/img/logo-aurora-per-le-marche.jpg",
-    "image": "https://www.auroraperlemarche.eu/img/logo-aurora-per-le-marche.jpg",
-    "telephone": "+393312227574",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Ancona",
-      "addressRegion": "Marche",
-      "addressCountry": "IT"
-    },
-    "areaServed": {
-      "@type": "AdministrativeArea",
-      "name": "Marche"
-    },
-    "sameAs": [
-      "https://www.instagram.com/aurora_per_le_marche",
-      "https://www.facebook.com/auroraperlemarche"
-    ],
-    "member": [
-      { "@type": "Person", "name": "Roberto Palumbo", "jobTitle": "Presidente" },
-      { "@type": "Person", "name": "Martina Bonci", "jobTitle": "Segretario" }
+    "@graph": [
+      {
+        "@type": "NGO",
+        "@id": "https://www.auroraperlemarche.eu/#org",
+        "name": "Aurora per le Marche",
+        "alternateName": "Associazione Aurora per le Marche",
+        "description": "Aurora per le Marche è un'associazione culturale e politica liberale di centrosinistra con sede ad Ancona, referente regionale di Spazio Pubblico, che promuove gli Stati Uniti d'Europa, il sostegno all'Ucraina e i diritti civili e sociali nelle Marche.",
+        "url": "https://www.auroraperlemarche.eu/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.auroraperlemarche.eu/img/logo-aurora-per-le-marche-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": "https://www.auroraperlemarche.eu/img/og-aurora-per-le-marche.png",
+        "email": "auroraperlemarche@gmail.com",
+        "telephone": "+393312227574",
+        "foundingDate": "2025",
+        "foundingLocation": { "@type": "Place", "name": "Ancona" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ancona",
+          "addressRegion": "AN",
+          "addressCountry": "IT"
+        },
+        "areaServed": [
+          { "@type": "AdministrativeArea", "name": "Marche", "sameAs": "https://it.wikipedia.org/wiki/Marche" },
+          { "@type": "City", "name": "Ancona", "sameAs": "https://it.wikipedia.org/wiki/Ancona" },
+          { "@type": "City", "name": "Civitanova Marche" },
+          { "@type": "City", "name": "Recanati" }
+        ],
+        "knowsAbout": ["Federalismo europeo", "Stati Uniti d'Europa", "Sostegno all'Ucraina", "Diritti civili", "Diritti LGBTQIA+", "Fine vita", "Diritto all'abitare", "Parità di genere", "Energia nucleare"],
+        "memberOf": { "@type": "Organization", "name": "Spazio Pubblico" },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "Informazioni e adesioni",
+          "telephone": "+393312227574",
+          "email": "auroraperlemarche@gmail.com",
+          "availableLanguage": "it"
+        },
+        "member": [
+          { "@type": "OrganizationRole", "roleName": "Presidente", "member": { "@type": "Person", "name": "Roberto Palumbo" } },
+          { "@type": "OrganizationRole", "roleName": "Responsabile del canale YouTube", "member": { "@type": "Person", "name": "Roberto Palumbo" } },
+          { "@type": "OrganizationRole", "roleName": "Segretaria coordinatrice", "member": { "@type": "Person", "name": "Martina Bonci" } },
+          { "@type": "OrganizationRole", "roleName": "Presidente onorario", "member": { "@type": "Person", "name": "Pierpaolo Loffreda" } },
+          { "@type": "OrganizationRole", "roleName": "Tesoriere", "member": { "@type": "Person", "name": "Marco Simoni" } },
+          { "@type": "OrganizationRole", "roleName": "Responsabile social media e comunicazione", "member": { "@type": "Person", "name": "Marta Mataloni" } },
+          { "@type": "OrganizationRole", "roleName": "Componente del direttivo", "member": { "@type": "Person", "name": "Yuliya Dehtyaryova" } }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/aurora_per_le_marche",
+          "https://www.facebook.com/AssociazioneAuroraperleMarche/",
+          "https://www.youtube.com/@AuroraPerLeMarche"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.auroraperlemarche.eu/#website",
+        "url": "https://www.auroraperlemarche.eu/",
+        "name": "Aurora per le Marche",
+        "inLanguage": "it-IT",
+        "publisher": { "@id": "https://www.auroraperlemarche.eu/#org" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://www.auroraperlemarche.eu/#webpage",
+        "url": "https://www.auroraperlemarche.eu/",
+        "name": "Aurora per le Marche – Associazione liberale ad Ancona",
+        "isPartOf": { "@id": "https://www.auroraperlemarche.eu/#website" },
+        "about": { "@id": "https://www.auroraperlemarche.eu/#org" },
+        "inLanguage": "it-IT"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.auroraperlemarche.eu/#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "Aurora per le Marche è un partito?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Aurora per le Marche è un'associazione culturale e un aggregatore politico: riunisce persone e movimenti su temi condivisi come gli Stati Uniti d'Europa, il sostegno all'Ucraina e i diritti civili e sociali." } },
+          { "@type": "Question", "name": "Come posso iscrivermi ad Aurora per le Marche?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Compilando il modulo di adesione nella sezione «Conosciamoci» del sito. Per qualsiasi domanda puoi scriverci su WhatsApp al +39 331 222 7574 o via email ad auroraperlemarche@gmail.com." } },
+          { "@type": "Question", "name": "Quanto costa la tessera?",
+            "acceptedAnswer": { "@type": "Answer", "text": "La quota associativa parte da 10 €: chi vuole sostenere di più l'associazione può versare una quota più alta." } },
+          { "@type": "Question", "name": "Posso partecipare alle attività senza essere iscritto?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sì. Siamo uno spazio aperto: chiunque voglia partecipare, fare attivismo o proporre iniziative sul territorio è il benvenuto." } },
+          { "@type": "Question", "name": "Dove organizzate gli eventi?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Soprattutto ad Ancona, ma anche a Civitanova Marche, Recanati, Filottrano e in altri comuni delle Marche." } },
+          { "@type": "Question", "name": "Che rapporto c'è tra Aurora per le Marche e Spazio Pubblico?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Aurora per le Marche aderisce a Spazio Pubblico ed è il suo riferimento nelle Marche; l'adesione è stata presentata ad Ancona nel novembre 2026 con Pina Picierno." } }
+        ]
+      }
     ]
   }
   </script>
@@ -63,10 +130,10 @@
   <!-- Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 
   <!-- Stile -->
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=9">
 
   <!-- Fix mobile (Instagram in-app browser incluso) -->
   <style>
@@ -86,12 +153,6 @@
     }
 
 
-    /* Card valori con immagine */
-    .valore-img { margin: 0; padding: 0 !important; overflow: hidden; background: none !important; border: 0 !important; }
-    .valore-img img { display: block; width: 100%; height: auto; border-radius: 12px; }
-    .valore-col{display:flex;flex-direction:column;gap:1rem}
-    .valore-col .value-pill{max-width:none;width:100%;flex:1}
-    .valore-col .value-pill:hover{transform:translateY(-3px)}
     /* Hero centrato: solo descrizione */
     #home .hero-content { max-width: 900px; width: 100%; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
     #home .hero-logo { margin-left: auto; margin-right: auto; }
@@ -103,7 +164,7 @@
     /* Conosciamoci: contatto referente */
     .contatto-referente h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 8px; color: var(--dark, #111827); }
     .contatto-referente p { color: var(--mid, #374151); line-height: 1.7; margin-bottom: 18px; }
-    .btn-referente { display: inline-flex; align-items: center; gap: .6rem; background: #25D366; padding: .85rem 1.6rem; border-radius: 50px; font-weight: 600; text-decoration: none; box-shadow: 0 8px 22px rgba(37,211,102,.3); transition: transform .2s, box-shadow .2s; }
+    .btn-referente { display: inline-flex; align-items: center; gap: .6rem; background: #25D366; color: #0b3d1f; padding: .85rem 1.6rem; border-radius: 50px; font-weight: 600; text-decoration: none; box-shadow: 0 8px 22px rgba(37,211,102,.3); transition: transform .2s, box-shadow .2s; }
     .btn-referente:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(37,211,102,.4); }
     .btn-referente svg { width: 22px; height: 22px; flex-shrink: 0; }
     .foto-block { margin-top: 5%; scroll-margin-top: 90px; }
@@ -136,89 +197,87 @@
     .foto-error a { color: var(--blue, #2563c7); }
     @media (max-width: 900px) { .foto-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; } }
 
+
     @media (max-width: 900px) {
-      /* Hamburger */
-      .menu-toggle {
-        display: flex !important; flex-direction: column; align-items: center; justify-content: center;
-        gap: 5px; width: 44px; height: 44px; padding: 0; z-index: 1002;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .menu-toggle .bar { width: 25px; height: 3px; background-color: var(--dark, #333); border-radius: 2px; transition: .3s; }
-      .menu-toggle.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-      .menu-toggle.active .bar:nth-child(2) { opacity: 0; }
-      .menu-toggle.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-
-      /* Menu a tendina */
-      .nav-links {
-        position: absolute; top: 70px; left: 0; width: 100%; z-index: 1001;
-        flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: 0;
-        background: #fff; box-shadow: 0 20px 40px rgba(0,0,0,.08);
-        max-height: calc(100vh - 70px); overflow-y: auto;
-        opacity: 0; visibility: hidden; transform: translateY(-10px);
-        transition: opacity .3s, visibility .3s, transform .3s;
-      }
-      .nav-links.active { opacity: 1; visibility: visible; transform: none; }
-      .nav-links li { width: 100%; text-align: left; border-bottom: 1px solid rgba(0,0,0,.06); }
-      .nav-links a {
-        display: block; width: 100%; padding: 1.1rem 1.5rem; font-size: .95rem; font-weight: 600;
-        letter-spacing: 1.5px; text-transform: uppercase; color: var(--dark, #111827);
-      }
-      .nav-links a::after { display: none; }
-
-      /* Padding eccessivi su schermi piccoli (stili inline) */
-      .valore-card, .partecipa-banner, .form-container { padding: 1.25rem !important; }
-      #privacy-modal > div { padding: 40px 20px 24px !important; }
+      /* Padding eccessivi su schermi piccoli */
+      .partecipa-banner, .form-container { padding: 1.25rem !important; }
     }
   </style>
 </head>
 
 <body>
 
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
 <!-- NAV -->
 <nav class="navbar" aria-label="Navigazione principale">
   <a href="#home" class="nav-logo" aria-label="Aurora per le Marche – Home">
     <div class="logo-circle" aria-hidden="true">
-      <img src="img/aurora_per_le_marche_logo.jpg" alt="Logo di aurora">
+      <img src="img/logo-aurora-per-le-marche-88.png" alt="" width="44" height="44">
     </div>
     <div class="nav-brand">Aurora <span>per le Marche</span></div>
   </a>
 
   <!-- Pulsante Hamburger per Mobile -->
-  <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false">
+  <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false" aria-controls="menu-principale">
     <span class="bar"></span>
     <span class="bar"></span>
     <span class="bar"></span>
   </button>
 
-  <!-- Lista dei Link -->
-  <ul class="nav-links" role="list">
-    <li><a href="#home">Home</a></li>
-    <!-- <li><a href="#chi-siamo">Chi Siamo</a></li> -->
-    <li><a href="#valori">Valori</a></li>
-    <li><a href="#direttivo">Direttivo</a></li>
+  <!-- Lista dei Link (stesso ordine su tutte le pagine) -->
+  <ul class="nav-links" id="menu-principale" role="list">
+    <li><a href="#chi-siamo">Chi siamo</a></li>
+    <li><a href="siamo-favorevoli-a.html">Posizioni</a></li>
     <li><a href="#attivita">Attività</a></li>
-    <li><a href="#conosciamoci">Conosciamoci</a></li>
-    <li><a href="rassegna-stampa.html">Rassegna stampa</a></li>
-    <li><a href="siamo-favorevoli-a.html">Siamo favorevoli a...</a></li>
-    <li><a href="#live">Live YouTube</a></li>
+    <li><a href="#direttivo">Direttivo</a></li>
+    <li><a href="rassegna-stampa.html">Stampa</a></li>
     <li><a href="#contatti">Contatti</a></li>
+    <li><a href="#conosciamoci" class="nav-cta">Iscriviti</a></li>
   </ul>
 </nav>
 
+<main id="contenuto">
 
 <!-- HOME -->
-<section id="home" aria-label="Intestazione principale">
+<section id="home" aria-labelledby="hero-title">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="orb2 hero-orb" aria-hidden="true"></div>
 
   <div class="hero-content">
-    <h1 class="hero-tag">Associazione Liberale di centro sinistra nelle Marche</h1>
-    <img class="hero-logo" src="img/aurora_per_le_marche_logo.jpg" alt="Logo Aurora per le Marche" width="180" height="180">
+    <p class="hero-tag">Associazione liberale di centrosinistra nelle Marche</p>
+    <img class="hero-logo" src="img/logo-aurora-per-le-marche-360.png" alt="" width="180" height="180" fetchpriority="high">
+    <h1 id="hero-title" class="hero-title">Aurora per le Marche</h1>
     <p class="hero-desc">
-      Aurora è un'associazione culturale e aggregatore politico ad Ancona e nelle Marche che unisce persone e movimenti su tematiche condivise
+      <strong>Aurora per le Marche</strong> è un'associazione culturale e aggregatore politico ad Ancona e nelle Marche che unisce persone e movimenti su tematiche condivise
       — a favore degli <strong>Stati Uniti d'Europa</strong>, della <strong>difesa del diritto internazionale e della libertà dei popoli</strong>, della <strong>centralità dei diritti civili e sociali</strong> anche sul nostro territorio.
     </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#conosciamoci">Diventa socio/a</a>
+      <a class="btn btn-whatsapp" href="https://wa.me/393312227574?text=Ciao%20Aurora%2C%20vorrei%20saperne%20di%20pi%C3%B9%20sull%27associazione" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>
+    </div>
   </div>
+</section>
+
+<hr class="section-divider">
+
+
+<!-- CHI SIAMO / IN BREVE -->
+<section id="chi-siamo" class="in-breve" aria-labelledby="chi-siamo-title">
+  <div class="section-head">
+    <div class="section-label" aria-hidden="true">Chi siamo</div>
+    <h2 id="chi-siamo-title">Aurora per le Marche <em>in breve</em></h2>
+  </div>
+  <dl class="fatti">
+    <div><dt>Cosa siamo</dt><dd>Associazione culturale e politica, liberale di centrosinistra</dd></div>
+    <div><dt>Sede</dt><dd>Ancona (AN)</dd></div>
+    <div><dt>Fondata nel</dt><dd>2025</dd></div>
+    <div><dt>Rete nazionale</dt><dd>Referenti nelle Marche di Spazio Pubblico</dd></div>
+    <div><dt>Segretaria Coordinatrice</dt><dd>Martina Bonci</dd></div>
+    <div><dt>Presidente</dt><dd>Roberto Palumbo</dd></div>
+    <div><dt>Dove operiamo</dt><dd>Ancona, Civitanova Marche, Recanati, Filottrano e tutta la regione</dd></div>
+    <div><dt>Quota associativa</dt><dd>Da 10 € in su</dd></div>
+  </dl>
 </section>
 
 <hr class="section-divider">
@@ -226,18 +285,18 @@
 
 <!-- VALORI / AMBITI PROGRAMMATICI -->
 <section id="valori" aria-labelledby="valori-title">
-  <div class="section-header" style="margin-bottom: 2.5rem; text-align: center;">
+  <div class="section-header">
     <h2 id="valori-title" class="valori-kicker">I nostri 3 valori cardine</h2>
   </div>
 
-  <div class="valori-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 2rem;">
+  <div class="valori-grid">
 
     <div class="valore-col">
       <figure class="valore-card valore-img">
         <img src="img/valore-1-stati-uniti-europa.jpg" alt="Stati Uniti d'Europa: un'Europa federale, non più un'unione di Stati sovrani" loading="lazy" width="1080" height="1350">
       </figure>
       <div class="value-pill vp-1">
-        <strong>Stati Uniti d'Europa</strong>
+        <h3>Stati Uniti d'Europa</h3>
         Sostegno alle politiche europee e alla visione federalista
       </div>
     </div>
@@ -246,7 +305,7 @@
         <img src="img/valore-2-supporto-ucraina.jpg" alt="Supporto all'Ucraina: libertà dei popoli, democrazia e diritto internazionale" loading="lazy" width="1080" height="1350">
       </figure>
       <div class="value-pill vp-2">
-        <strong>Supporto all'Ucraina</strong>
+        <h3>Supporto all'Ucraina</h3>
         Indipendenza ucraina, sostegno militare e umanitario
       </div>
     </div>
@@ -255,7 +314,7 @@
         <img src="img/valore-3-diritti-civili-sociali.jpg" alt="Diritti Civili e Sociali: centralità della persona, libertà e uguaglianza" loading="lazy" width="1080" height="1350">
       </figure>
       <div class="value-pill vp-3">
-        <strong>Diritti Civili e Sociali</strong>
+        <h3>Diritti Civili e Sociali</h3>
         Femminismo, diritti LGBTQIA+, parità di genere, diritti del lavoro, diritto ad abitare
       </div>
     </div>
@@ -263,16 +322,17 @@
   </div>
 
   <!-- BOX ATTIVISMO / PARTECIPAZIONE -->
-  <div class="partecipa-banner" style="background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.12); padding: 2.5rem; border-radius: 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.25rem;">
-    <h3 style="margin: 0; font-size: 1.5rem;">Ti rispecchi in questi valori? Unisciti a noi!</h3>
-    <p style="max-width: 700px; margin: 0; opacity: 0.9; font-size: 1rem; line-height: 1.5;">
+  <div class="partecipa-banner">
+    <h3>Ti rispecchi in questi valori? Unisciti a noi!</h3>
+    <p>
       Siamo uno spazio aperto. Chiunque voglia partecipare, fare attivismo e promuovere iniziative sul nostro territorio è il benvenuto.
     </p>
-    <a href="https://wa.me/393312227574" target="_blank" rel="noopener noreferrer"
-       style="display: inline-flex; align-items: center; gap: 0.5rem; background: #25D366; color: #fff; padding: 0.75rem 1.5rem; border-radius: 50px; font-weight: bold; text-decoration: none; transition: opacity 0.2s;">
-      Scrivici su WhatsApp
-    </a>
+    <div class="partecipa-azioni">
+      <a class="btn btn-whatsapp" href="https://wa.me/393312227574?text=Ciao%20Aurora%2C%20vorrei%20saperne%20di%20pi%C3%B9%20sull%27associazione" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>
+      <a class="btn btn-azzurro" href="siamo-favorevoli-a.html">Leggi tutte le nostre posizioni</a>
+    </div>
   </div>
+</section>
 
 
 <hr class="section-divider">
@@ -283,95 +343,178 @@
   <div class="direttivo-header">
     <div class="section-label" aria-hidden="true">Chi ci guida</div>
     <h2 id="direttivo-title"><em>Direttivo</em></h2>
+    <p class="flip-hint">Clicca su una card per girarla <span aria-hidden="true">↻</span>, volta la carta!</p>
   </div>
 
-  <hr class="section-divider">
-
-  <!-- CARICHE -->
+  <!-- CARICHE
+       Ogni card si gira come una carta da gioco (main.js → [data-flip]).
+       Fronte = profilo, retro = carta da gioco (solo decorativo, aria-hidden). -->
   <div class="board-grid">
 
-    <article class="board-card presidente">
-      <div class="board-avatar">
-        <img src="img/roberto-palumbo-presidente-aurora.avif"
-             alt="Roberto Palumbo, Presidente di Aurora per le Marche"
-             width="90" height="90"
-             onerror="this.outerHTML='👤'">
+    <article class="board-card presidente" data-flip>
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="board-avatar">
+            <img src="img/roberto-palumbo-presidente-aurora.avif"
+                 alt="Roberto Palumbo, Presidente di Aurora per le Marche"
+                 width="90" height="90" loading="lazy" decoding="async"
+                 onerror="this.outerHTML='👤'">
+          </div>
+          <span class="board-role">Presidente</span>
+          <h3>Roberto Palumbo</h3>
+          <p>Formazione giuridica all'Università di Trento, specializzato in diritto del lavoro e nuove tecnologie. Convinto federalista europeo, appassionato di letteratura e delle espressioni dell'umano.</p>
+        </div>
+        <div class="card-face card-back pc-palumbo" aria-hidden="true">
+          <span class="pc-corner"><b>K</b><i>♠&#xFE0E;</i></span>
+          <span class="pc-corner pc-corner--end"><b>K</b><i>♠&#xFE0E;</i></span>
+          <span class="pc-mark">♠&#xFE0E;</span>
+          <span class="pc-figure">♚&#xFE0E;</span>
+          <img class="pc-photo" src="img/roberto-palumbo-presidente-aurora.avif" alt="" width="110" height="110" loading="lazy" decoding="async">
+          <span class="pc-title">Re di picche</span>
+          <span class="pc-name">Roberto Palumbo</span>
+        </div>
       </div>
-      <span class="board-role">Presidente</span>
-      <h3>Roberto Palumbo</h3>
-      <p>Formazione giuridica all'Università di Trento specializzato in diritto del lavoro e nuove tecnologie. Convinto federalista Europeo, appassionato di letteratura e le espressioni dell'umano.</p>
+      <button class="card-flip" type="button" aria-pressed="false" aria-label="Gira la carta di Roberto Palumbo: Re di picche"></button>
     </article>
 
-    <article class="board-card segretario">
-      <div class="board-avatar">
-        <img src="img/martina-bonci-segretaria-aurora.avif"
-             alt="Martina Bonci, Segretaria di Aurora per le Marche"
-             width="90" height="90"
-             onerror="this.outerHTML='📋'">
+    <article class="board-card segretario" data-flip>
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="board-avatar">
+            <img src="img/martina-bonci-segretaria-aurora.avif"
+                 alt="Martina Bonci, Segretaria coordinatrice di Aurora per le Marche"
+                 width="90" height="90" loading="lazy" decoding="async"
+                 onerror="this.outerHTML='📋'">
+          </div>
+          <span class="board-role">Segretaria Coordinatrice</span>
+          <h3>Martina Bonci</h3>
+          <p>Dottoressa di ricerca in ambito educativo, docente di sostegno alle superiori. Si dedica all'impegno politico, con attenzione alle politiche di contrasto all'emarginazione sociale, alla dispersione scolastica e all'emergenza abitativa.</p>
+        </div>
+        <div class="card-face card-back pc-bonci" aria-hidden="true">
+          <span class="pc-corner"><b>Q</b><i>♥&#xFE0E;</i></span>
+          <span class="pc-corner pc-corner--end"><b>Q</b><i>♥&#xFE0E;</i></span>
+          <span class="pc-mark">♥&#xFE0E;</span>
+          <span class="pc-figure">♛&#xFE0E;</span>
+          <img class="pc-photo" src="img/martina-bonci-segretaria-aurora.avif" alt="" width="110" height="110" loading="lazy" decoding="async">
+          <span class="pc-title">Regina di cuori</span>
+          <span class="pc-name">Martina Bonci</span>
+        </div>
       </div>
-      <span class="board-role">Segretaria</span>
-      <h3>Martina Bonci</h3>
-      <p>Dottoressa di ricerca in ambito educativo, Docente di sostegno alle superiori. Si dedica all'impegno politico, con attenzione alle policy legate al contrasto all'emarginazione sociale, alla dispersione scolastica e all'emergenza abitativa</p>
+      <button class="card-flip" type="button" aria-pressed="false" aria-label="Gira la carta di Martina Bonci: Regina di cuori"></button>
     </article>
 
-    <article class="board-card onorario">
-      <div class="board-avatar">
-        <img src="img/pierpaolo-loffreda-presidente-onorario-aurora.avif"
-             alt="Pierpaolo Loffreda, Presidente Onorario di Aurora per le Marche"
-             width="90" height="90"
-             onerror="this.outerHTML='🏛️'">
+    <article class="board-card onorario" data-flip>
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="board-avatar">
+            <img src="img/pierpaolo-loffreda-presidente-onorario-aurora.avif"
+                 alt="Pierpaolo Loffreda, Presidente Onorario di Aurora per le Marche"
+                 width="90" height="90" loading="lazy" decoding="async"
+                 onerror="this.outerHTML='🏛️'">
+          </div>
+          <span class="board-role">Presidente Onorario</span>
+          <h3>Pierpaolo Loffreda</h3>
+          <p>Giornalista, professore universitario di cinema, mass media e audiovisivi all'Accademia di Belle Arti di Urbino. Appassionato ed esperto di Etiopia.</p>
+        </div>
+        <div class="card-face card-back pc-loffreda" aria-hidden="true">
+          <span class="pc-corner pc-corner--joker"><b>JOKER</b></span>
+          <span class="pc-corner pc-corner--joker pc-corner--end"><b>JOKER</b></span>
+          <span class="pc-mark">★&#xFE0E;</span>
+          <span class="pc-figure">★&#xFE0E;</span>
+          <img class="pc-photo" src="img/pierpaolo-loffreda-presidente-onorario-aurora.avif" alt="" width="110" height="110" loading="lazy" decoding="async">
+          <span class="pc-title">Jolly <small>The Joker</small></span>
+          <span class="pc-name">Pierpaolo Loffreda</span>
+        </div>
       </div>
-      <span class="board-role">Presidente Onorario</span>
-      <h3>Pierpaolo Loffreda</h3>
-      <p>Giornalista, professore universitario di cinema, mass media e audiovisi all'Accademia di Belle Arti di Urbino. Appassionato ed esperto di Etiopia</p>
+      <button class="card-flip" type="button" aria-pressed="false" aria-label="Gira la carta di Pierpaolo Loffreda: Jolly, the Joker"></button>
     </article>
 
-    <article class="board-card tesoriere">
-      <div class="board-avatar">
-        <img src="img/marco-simoni-direttivo-aurora.avif"
-             alt="Membro del Direttivo di Aurora per le Marche"
-             width="90" height="90"
-             onerror="this.outerHTML='👤'">
+    <article class="board-card tesoriere" data-flip>
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="board-avatar">
+            <img src="img/marco-simoni-direttivo-aurora.avif"
+                 alt="Marco Simoni, Tesoriere di Aurora per le Marche"
+                 width="90" height="90" loading="lazy" decoding="async"
+                 onerror="this.outerHTML='👤'">
+          </div>
+          <span class="board-role">Tesoriere</span>
+          <h3>Marco Simoni</h3>
+          <p>IT manager d'azienda ed esponente attivo di Azione Marche, laureato in Ingegneria Informatica e dell'Automazione Industriale.</p>
+        </div>
+        <div class="card-face card-back pc-simoni" aria-hidden="true">
+          <span class="pc-corner"><b>K</b><i>♦&#xFE0E;</i></span>
+          <span class="pc-corner pc-corner--end"><b>K</b><i>♦&#xFE0E;</i></span>
+          <span class="pc-mark">♦&#xFE0E;</span>
+          <span class="pc-figure">♚&#xFE0E;</span>
+          <img class="pc-photo" src="img/marco-simoni-direttivo-aurora.avif" alt="" width="110" height="110" loading="lazy" decoding="async">
+          <span class="pc-title">Re di quadri</span>
+          <span class="pc-name">Marco Simoni</span>
+        </div>
       </div>
-      <span class="board-role">Tesoriere</span>
-      <h3>Marco Simoni</h3>
-      <p>IT manager d'azienda ed esponente attivo di Azione Marche, laureato in Ingegneria Informatica e dell'Automazione Industriale.</p>
+      <button class="card-flip" type="button" aria-pressed="false" aria-label="Gira la carta di Marco Simoni: Re di quadri"></button>
     </article>
 
   </div>
 
   <!-- DIVISORE -->
   <div class="members-divider">
-    <span></span>
+    <span>Componenti del direttivo</span>
   </div>
-
-  <hr class="section-divider">
 
   <!-- MEMBRI SENZA CARICA -->
   <div class="board-grid-members">
 
-    <article class="board-card-member">
-      <div class="board-avatar-sm">
-        <img src="img/marta-mataloni-social-media-manager.avif"
-             alt="Membro Responsabile dei Social media e comunicazione"
-             width="72" height="72"
-             onerror="this.outerHTML='👤'">
+    <article class="board-card-member" data-flip>
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="board-avatar-sm">
+            <img src="img/marta-mataloni-social-media-manager.avif"
+                 alt="Marta Mataloni, responsabile social media e comunicazione di Aurora per le Marche"
+                 width="72" height="72" loading="lazy" decoding="async"
+                 onerror="this.outerHTML='👤'">
+          </div>
+          <span class="member-role-label">Responsabile dei Social media e comunicazione</span>
+          <h4>Marta Mataloni</h4>
+          <p>Formazione giuridica, femminista, liberale e progressista</p>
+        </div>
+        <div class="card-face card-back pc-mataloni" aria-hidden="true">
+          <span class="pc-corner"><b>A</b><i>♣&#xFE0E;</i></span>
+          <span class="pc-corner pc-corner--end"><b>A</b><i>♣&#xFE0E;</i></span>
+          <span class="pc-mark">♣&#xFE0E;</span>
+          <span class="pc-figure">♣&#xFE0E;</span>
+          <img class="pc-photo" src="img/marta-mataloni-social-media-manager.avif" alt="" width="110" height="110" loading="lazy" decoding="async">
+          <span class="pc-title">Asso di fiori</span>
+          <span class="pc-name">Marta Mataloni</span>
+        </div>
       </div>
-      <span class="member-role-label">Responsabile dei Social media e comunicazione</span>
-      <h4>Marta Mataloni</h4>
-      <p>Formazione giuridica, femminista, liberale e progressista</p>
+      <button class="card-flip" type="button" aria-pressed="false" aria-label="Gira la carta di Marta Mataloni: Asso di fiori"></button>
     </article>
 
-    <article class="board-card-member">
-      <div class="board-avatar-sm">
-        <img src="img/yulia-direttivo-aurora.avif"
-             alt="Membro del Direttivo di Aurora per le Marche"
-             width="72" height="72"
-             onerror="this.outerHTML='👤'">
+    <article class="board-card-member" data-flip>
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <div class="board-avatar-sm">
+            <img src="img/yulia-direttivo-aurora.avif"
+                 alt="Yuliya Dehtyaryova, componente del direttivo di Aurora per le Marche"
+                 width="72" height="72" loading="lazy" decoding="async"
+                 onerror="this.outerHTML='👤'">
+          </div>
+          <span class="member-role-label">Nel Direttivo</span>
+          <h4>Yuliya Dehtyaryova</h4>
+          <p>Originaria di Leopoli, in Ucraina, è responsabile dell'Associazione Europea Italia-Ucraina Maidan – Regione Marche.</p>
+        </div>
+        <div class="card-face card-back pc-dehtyaryova" aria-hidden="true">
+          <span class="pc-corner"><b>Q</b><i>♠&#xFE0E;</i></span>
+          <span class="pc-corner pc-corner--end"><b>Q</b><i>♠&#xFE0E;</i></span>
+          <span class="pc-mark">♠&#xFE0E;</span>
+          <span class="pc-figure">♛&#xFE0E;</span>
+          <img class="pc-photo" src="img/yulia-direttivo-aurora.avif" alt="" width="110" height="110" loading="lazy" decoding="async">
+          <span class="pc-title">Regina di picche</span>
+          <span class="pc-name">Yuliya Dehtyaryova</span>
+        </div>
       </div>
-      <span class="member-role-label">Nel Direttivo</span>
-      <h4>Yuliya Dehtyaryova</h4>
-      <p>Originaria di Leopoli, in Ucraina, è responsabile dell'Associazione Europea Italia-Ucraina Maidan - Regione Marche. 🇺🇦</p>
+      <button class="card-flip" type="button" aria-pressed="false" aria-label="Gira la carta di Yuliya Dehtyaryova: Regina di picche"></button>
     </article>
 
 
@@ -380,7 +523,7 @@
       <div class="board-avatar-sm">
         <img src="img/emanuele-martinelli-direttivo-aurora-tesoriere.avif"
              alt=""
-             width="72" height="72"
+             width="72" height="72" loading="lazy" decoding="async"
              onerror="this.outerHTML='👤'">
       </div>
       <span class="member-role-label">Co-fondatore di Aurora</span>
@@ -395,114 +538,52 @@
 
 
 
-<section id="attivita">
+<section id="attivita" aria-labelledby="attivita-title">
   <div class="attivita-header">
     <div class="section-label" aria-hidden="true">Le Nostre Attività</div>
-    <h2>cosa facciamo nel <em>concreto</em>
-  </div>
-
-
-  <div class="live-header">
+    <h2 id="attivita-title">Cosa facciamo nel <em>concreto</em></h2>
   </div>
 
   <p class="foto-intro">
-    Le foto e i video pubblicati sui nostri social, raccontano i nostri eventi, le commemorazioni, i dibattiti e le iniziative sul territorio ad <strong>Ancona</strong>, <strong>Civitanova Marche</strong>, <strong>Recanati</strong> e in tutte le <strong>Marche</strong>.
+    Le foto e i video pubblicati sui nostri social raccontano i nostri eventi, le commemorazioni, i dibattiti e le iniziative sul territorio ad <strong>Ancona</strong>, <strong>Civitanova Marche</strong>, <strong>Recanati</strong> e in tutte le <strong>Marche</strong>.
   </p>
 
   <!-- Griglia popolata automaticamente dal feed Instagram (Feedframer) -->
-  <div class="foto-grid" id="ig-feed" aria-live="polite">
+  <div class="foto-grid" id="ig-feed">
     <span class="foto-item foto-skel"></span><span class="foto-item foto-skel"></span><span class="foto-item foto-skel"></span>
     <span class="foto-item foto-skel"></span><span class="foto-item foto-skel"></span><span class="foto-item foto-skel"></span>
   </div>
   <p class="foto-error" id="ig-feed-error" hidden>Non riusciamo a caricare le foto in questo momento: <a href="https://www.instagram.com/aurora_per_le_marche" target="_blank" rel="noopener noreferrer">guardale direttamente su Instagram</a>.</p>
-  <script>
-  (function () {
-    var FEED = 'https://feedframer.com/api/v1/me?api_key=61af08c7a343623440cd3550bffbb2f748ae9282c34ca03f67a0531be0747bd0';
-    var MAX = 8;
-    var grid = document.getElementById('ig-feed');
-    var err = document.getElementById('ig-feed-error');
-    var ICON_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
-    var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
-    var ICON_ALBUM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="14" height="14" rx="2"/><path d="M3 17V5a2 2 0 0 1 2-2h12"/></svg>';
-    function short(txt) {
-      txt = (txt || '').replace(/\s+/g, ' ').trim();
-      return txt.length > 120 ? txt.slice(0, 117) + '…' : txt;
-    }
-    function fail() {
-      grid.hidden = true;
-      err.hidden = false;
-    }
-    fetch(FEED)
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (data) {
-        var posts = (data && data.posts || []).slice(0, MAX);
-        if (!posts.length) return fail();
-        grid.textContent = '';
-        posts.forEach(function (p) {
-          var isVideo = p.mediaType === 'VIDEO';
-          var src = isVideo ? (p.thumbnailUrl || '') : (p.mediaUrl || p.thumbnailUrl || '');
-          if (!src) return;
-          var desc = short(p.caption) || 'Post di Aurora per le Marche';
-          var a = document.createElement('a');
-          a.className = 'foto-item';
-          a.href = p.permalink || 'https://www.instagram.com/aurora_per_le_marche';
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.setAttribute('aria-label', (isVideo ? 'Video: ' : 'Foto: ') + desc + ' – guarda su Instagram');
-          var img = document.createElement('img');
-          img.src = src;
-          img.alt = p.altText || desc;
-          img.loading = 'lazy';
-          img.width = 400; img.height = 400;
-          a.appendChild(img);
-          if (isVideo || p.mediaType === 'CAROUSEL_ALBUM') {
-            var badge = document.createElement('span');
-            badge.className = 'foto-badge';
-            badge.setAttribute('aria-hidden', 'true');
-            badge.innerHTML = isVideo ? ICON_PLAY : ICON_ALBUM;
-            a.appendChild(badge);
-          }
-          var ov = document.createElement('span');
-          ov.className = 'foto-ig';
-          ov.setAttribute('aria-hidden', 'true');
-          ov.innerHTML = ICON_IG;
-          a.appendChild(ov);
-          grid.appendChild(a);
-        });
-        if (!grid.children.length) fail();
-      })
-      .catch(fail);
-  })();
-  </script>
 
   <a href="https://www.instagram.com/aurora_per_le_marche" target="_blank" rel="noopener noreferrer" class="btn-instagram">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> Seguici su Instagram
   </a>
-  </div>
 
-  <div class="attivita-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin-top: 3rem;">
+  <h3 class="attivita-sub">Quello che facciamo principalmente</h3>
 
-    <!-- Eventi e incontri sul territorio -->
-    <div class="attivita-card" style="padding: 2rem; background: var(--bg-card, #fff)">
-      <h3 style="font-size: 1.25rem; color: var(--heading, #111);">⭐ Eventi e incontri sul territorio</h3>
+  <div class="attivita-grid">
+
+    <!-- Eventi -->
+    <div class="attivita-card">
+      <h4><span aria-hidden="true">⭐</span> Eventi</h4>
       <p>
         Organizziamo commemorazioni, conferenze, dibattiti pubblici per favorire il confronto diretto tra esperti e cittadini interessati sui temi di politica, storia, scienza e società.
       </p>
     </div>
 
-    <!-- Video e Live YouTube -->
-    <div class="attivita-card" style="padding: 2rem; background: var(--bg-card)">
-      <h3 style="font-size: 1.25rem; color: var(--heading, #111);">📹 Video e Live YouTube</h3>
+    <!-- Video YouTube -->
+    <div class="attivita-card">
+      <h4><span aria-hidden="true">📹</span> Video YouTube</h4>
       <p>
         Crediamo che gli eventi e gli incontri debbano essere diffusi il più possibile tramite i video che registriamo agli incontri per estendere la portata del dibattito oltre la sala.
       </p>
     </div>
 
-    <!-- Aperitivi tematici -->
-    <div class="attivita-card" style="padding: 2rem; background: var(--bg-card, #fff)">
-      <h3 style="font-size: 1.25rem; color: var(--heading, #111);">🍹 Aperitivi Tematici</h3>
+    <!-- Dibattiti politici con aperitivi tematici -->
+    <div class="attivita-card">
+      <h4><span aria-hidden="true">🍹</span> Dibattiti politici con aperitivi tematici</h4>
       <p>
-        Momento di confronto e dialogo interno tra gli iscritti, dove viviamo gli <strong>aperitivi informali</strong> come momenti di socialità e scambio di visioni politiche per rafforzare il legame associativo.
+        Dibattiti politici in un clima informale: gli <strong>aperitivi tematici</strong> sono momenti di socialità, confronto e scambio di visioni politiche per rafforzare il legame associativo.
       </p>
       <ul>
         <li>Gli aperitivi sono il miglior modo di conoscerci: scrivi o chiama la nostra Segretaria per avere qualche info in più <a href="tel:+393312227574"><em>331 222 7574</em></a></li>
@@ -510,6 +591,7 @@
     </div>
 
   </div>
+
 </section>
 
 <hr class="section-divider">
@@ -533,7 +615,7 @@
         <div class="contatto-referente">
           <h3>Vuoi conoscerci?</h3>
           <p>Scrivici: un referente dell'associazione ti risponderà, ti racconterà chi siamo e come partecipare alle nostre attività.</p>
-          <a class="btn-referente" href="https://wa.me/393312227574" target="_blank" rel="noopener noreferrer">
+          <a class="btn-referente" href="https://wa.me/393312227574?text=Ciao%20Aurora%2C%20vorrei%20saperne%20di%20pi%C3%B9%20sull%27associazione" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.46 9.46 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.46 9.48-9.46 2.53 0 4.9.99 6.69 2.78a9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.46 9.46zM20.1 3.99A11.32 11.32 0 0 0 12.05.66C5.77.66.66 5.77.66 12.04c0 2 .52 3.96 1.52 5.69L.57 23.34l5.75-1.51a11.37 11.37 0 0 0 5.72 1.46h.01c6.27 0 11.38-5.1 11.38-11.38 0-3.04-1.18-5.9-3.33-8.05z"/></svg>
             Contatta un referente dell'associazione
           </a>
@@ -544,48 +626,47 @@
 
       <!-- Colonna modulo -->
       <div class="form-container" style="padding: 40px; border: 1px solid #e0e0e0; text-align: center; background-color: #f9f9f9; border-radius: 16px;">
-        <h3 style="font-family: sans-serif; margin-bottom: 12px; color: #333;">Adesione Associazione AURORA per le Marche</h3>
-        <p style="font-family: sans-serif; margin-bottom: 20px; color: #666;">Per completare il tesseramento ufficiale, compila il modulo cliccando il tasto qui sotto.</p>
+        <h3 class="form-title">Adesione all'associazione Aurora per le Marche</h3>
+        <p class="form-intro">Per completare il tesseramento ufficiale, compila il modulo cliccando il tasto qui sotto.</p>
+        <p class="form-quota"><strong>Quota associativa:</strong> da 10 € in su.</p>
 
         <!-- GDPR Info box -->
         <div style="background:#fff8f0; border:1px solid #fcd5a0; border-radius:10px; padding:16px 18px; margin-bottom:22px; text-align:left;">
           <p style="font-family:'Jost',sans-serif; font-size:0.82rem; color:#92400e; line-height:1.7; margin:0;">
             &#x1F512; <strong>Trattamento dei dati personali (GDPR):</strong> I dati che inserirai nel modulo (nome, cognome, email, ecc.) saranno trattati da <strong>Aurora per le Marche</strong> esclusivamente per la gestione del rapporto associativo, in conformità al Reg. UE 2016/679. Il modulo è gestito tramite Google Forms e viene caricato solo dopo il tuo consenso.
             <br>
-            <a href="#" onclick="document.getElementById('privacy-modal').style.display='flex'; return false;"
-               style="color:#e8417a; font-weight:700; text-decoration:underline;">Leggi l'informativa completa sulla Privacy &#x2192;</a>
+            <a href="privacy.html" data-open-privacy
+               style="color:#be185d; font-weight:700; text-decoration:underline;">Leggi l'informativa completa sulla Privacy &#x2192;</a>
           </p>
         </div>
 
         <!-- Consenso checkbox (obbligatorio) -->
         <div style="display:flex; align-items:flex-start; gap:10px; text-align:left; margin-bottom:22px; background:#fff; border:1px solid #d1d5db; border-radius:10px; padding:14px 16px;">
           <input type="checkbox" id="privacy-consent" name="privacy-consent"
-                 style="margin-top:3px; width:18px; height:18px; accent-color:#e8417a; flex-shrink:0; cursor:pointer;"
-                 onchange="var b=document.getElementById('form-btn'); b.disabled=!this.checked; b.style.opacity=this.checked?'1':'0.45'; b.style.cursor=this.checked?'pointer':'not-allowed';">
+                 style="margin-top:3px; width:18px; height:18px; accent-color:#be185d; flex-shrink:0; cursor:pointer;">
           <label for="privacy-consent" style="font-family:'Jost',sans-serif; font-size:0.85rem; color:#374151; line-height:1.6; cursor:pointer;">
-            Ho letto e accetto l'<a href="#" onclick="document.getElementById('privacy-modal').style.display='flex'; return false;" style="color:#e8417a; font-weight:600;">informativa privacy</a> e acconsento al trattamento dei miei dati personali da parte di Aurora per le Marche per le finalità associative descritte. <strong>(Obbligatorio)</strong>
+            Ho letto e accetto l'<a href="privacy.html" data-open-privacy style="color:#be185d; font-weight:600;">informativa privacy</a> e acconsento al trattamento dei miei dati personali da parte di Aurora per le Marche per le finalità associative descritte. <strong>(Obbligatorio)</strong>
           </label>
         </div>
 
-        <button id="form-btn" type="button" disabled onclick="apriModulo()"
-           style="background: linear-gradient(135deg, #3a47b7, #2563c7); color: white; padding: 15px 36px; border: none; cursor: not-allowed; font-family: 'Jost', sans-serif; font-weight: bold; font-size: 1rem; display: inline-block; text-transform: uppercase; letter-spacing: 1px; border-radius: 50px; box-shadow: 0 8px 25px rgba(103,58,183,0.35); opacity: 0.45; transition: opacity 0.2s;">
+        <button id="form-btn" class="form-btn" type="button" disabled>
           Apri il modulo di iscrizione &#x2192;
         </button>
 
-        <p style="font-family:'Jost',sans-serif; font-size:0.75rem; color:#9ca3af; margin-top:12px;">Spunta la casella sopra per abilitare il pulsante</p>
+        <p style="font-size:0.75rem; color:#6b7280; margin-top:12px;">Spunta la casella sopra per abilitare il pulsante</p>
       </div>
 
     </div>
 
     <!-- Modulo Google (nascosto, si carica solo dopo il clic) -->
-    <div id="modulo-wrapper" style="display:none; margin-top:40px; text-align:center;">
+    <div id="modulo-wrapper" hidden style="margin-top:40px; text-align:center;">
       <iframe id="modulo-iframe"
               data-src="https://docs.google.com/forms/d/e/1FAIpQLSfxn-CCdgl1MxD0f9iRr97fZAHCtC05N9QMcbcpJ4z1-PZbXw/viewform?embedded=true"
               title="Modulo di adesione Aurora per le Marche"
               style="width:100%; max-width:640px; height:1865px; border:0;">
         Caricamento…
       </iframe>
-      <p style="font-family:'Jost',sans-serif; font-size:0.8rem; color:#9ca3af;">
+      <p style="font-size:0.8rem; color:#6b7280;">
         Problemi a visualizzare il modulo?
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSfxn-CCdgl1MxD0f9iRr97fZAHCtC05N9QMcbcpJ4z1-PZbXw/viewform" target="_blank" rel="noopener">Aprilo in una nuova scheda</a>
       </p>
@@ -594,16 +675,42 @@
   </div>
 </section>
 
-<script>
-  function apriModulo() {
-    if (!document.getElementById('privacy-consent').checked) return;
-    var iframe = document.getElementById('modulo-iframe');
-    if (!iframe.src) iframe.src = iframe.dataset.src;
-    var wrap = document.getElementById('modulo-wrapper');
-    wrap.style.display = 'block';
-    wrap.scrollIntoView({ behavior: 'smooth' });
-  }
-</script>
+<hr class="section-divider">
+
+
+<!-- FAQ -->
+<section id="faq" aria-labelledby="faq-title">
+  <div class="section-head">
+    <div class="section-label" aria-hidden="true">Domande frequenti</div>
+    <h2 id="faq-title">Hai qualche <em>domanda?</em></h2>
+  </div>
+  <div class="faq-list">
+    <details>
+      <summary>Aurora per le Marche è un partito?</summary>
+      <p>No. Aurora per le Marche è un'associazione culturale e un aggregatore politico: riunisce persone e movimenti su temi condivisi come gli Stati Uniti d'Europa, il sostegno all'Ucraina e i diritti civili e sociali.</p>
+    </details>
+    <details>
+      <summary>Come posso iscrivermi ad Aurora per le Marche?</summary>
+      <p>Compilando il modulo di adesione nella sezione «Conosciamoci» del sito. Per qualsiasi domanda puoi scriverci su WhatsApp al +39 331 222 7574 o via email ad auroraperlemarche@gmail.com.</p>
+    </details>
+    <details>
+      <summary>Quanto costa la tessera?</summary>
+      <p>La quota associativa parte da 10 €: chi vuole sostenere di più l'associazione può versare una quota più alta.</p>
+    </details>
+    <details>
+      <summary>Posso partecipare alle attività senza essere iscritto?</summary>
+      <p>Sì. Siamo uno spazio aperto: chiunque voglia partecipare, fare attivismo o proporre iniziative sul territorio è il benvenuto.</p>
+    </details>
+    <details>
+      <summary>Dove organizzate gli eventi?</summary>
+      <p>Soprattutto ad Ancona, ma anche a Civitanova Marche, Recanati, Filottrano e in altri comuni delle Marche.</p>
+    </details>
+    <details>
+      <summary>Che rapporto c'è tra Aurora per le Marche e Spazio Pubblico?</summary>
+      <p>Aurora per le Marche aderisce a Spazio Pubblico ed è il suo riferimento nelle Marche; l'adesione è stata presentata ad Ancona nel novembre 2026 con Pina Picierno.</p>
+    </details>
+  </div>
+</section>
 
 <hr class="section-divider">
 
@@ -617,13 +724,13 @@
 
   <div class="live-banner">
     <div class="live-text">
-      <div class="live-badge">
-        <span class="dot"></span>
-        Live su YouTube
-      </div>
+      <div class="live-badge">Canale YouTube</div>
       <h3>Dibattiti in diretta con <em>ospiti e protagonisti</em> della politica</h3>
       <p>
         Il canale Aurora per le Marche è lo spazio dove invitiamo ospiti di diversa estrazione — politici, esperti, rappresentanti della società civile — per un dialogo autentico sui temi che riguardano le Marche e l'Italia.
+      </p>
+      <p class="live-curatore">
+        Il responsabile del canale è <strong>Roberto Palumbo</strong>, presidente dell'associazione, che lo cura e lo gestisce.
       </p>
 
       <a href="https://www.youtube.com/@AuroraPerLeMarche/streams"
@@ -639,7 +746,7 @@
   </div>
 </section>
 
-<hr class="section-divider">
+</main>
 
 
 <!-- CONTATTI -->
@@ -647,28 +754,37 @@
   <div class="footer-container">
 
     <div class="footer-col">
-      <h4>Aurora per le Marche</h4>
-      <p>Associazione attiva sul territorio marchigiano per promuovere cultura civica, dibattito pubblico e partecipazione attiva dei cittadini.</p>
+      <p class="footer-title">Aurora per le Marche</p>
+      <p>Associazione culturale e politica liberale di centrosinistra con sede ad Ancona, referente nelle Marche di Spazio Pubblico.</p>
     </div>
 
     <div class="footer-col">
-      <h4>Link Rapidi</h4>
+      <p class="footer-title">Contatti</p>
+      <address>
+        Ancona (AN), Marche<br>
+        <a href="mailto:auroraperlemarche@gmail.com">auroraperlemarche@gmail.com</a><br>
+        <a href="https://wa.me/393312227574" target="_blank" rel="noopener noreferrer">WhatsApp +39 331 222 7574</a>
+      </address>
+    </div>
+
+    <nav class="footer-col" aria-label="Pagine del sito">
+      <p class="footer-title">Pagine</p>
       <ul class="footer-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="chi-siamo.html">Chi Siamo</a></li>
-        <li><a href="attivita.html">Attività</a></li>
+        <li><a href="siamo-favorevoli-a.html">Le nostre posizioni</a></li>
         <li><a href="rassegna-stampa.html">Rassegna stampa</a></li>
-        <li><a href="conosciamoci.html">Conosciamoci</a></li>
-        <li><a href="contatti.html">Contatti</a></li>
+        <li><a href="index.html#conosciamoci">Iscriviti</a></li>
+        <li><a href="privacy.html">Privacy policy</a></li>
       </ul>
-    </div>
+    </nav>
 
     <div class="footer-col">
-      <h4>Seguici sui Social</h4>
-      <div class="footer-social-links">
-        <p><a href="https://www.facebook.com/auroraperlermarche" target="_blank" rel="noopener noreferrer">Aurora per le Marche</a></p>
-        <p><a href="https://www.instagram.com/aurora_per_le_marche" target="_blank" rel="noopener noreferrer">@aurora_per_le_marche</a></p>
-      </div>
+      <p class="footer-title">Seguici</p>
+      <ul class="footer-links">
+        <li><a href="https://www.instagram.com/aurora_per_le_marche" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://www.facebook.com/AssociazioneAuroraperleMarche/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="https://www.youtube.com/@AuroraPerLeMarche" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+      </ul>
     </div>
 
   </div>
@@ -680,57 +796,51 @@
 </footer>
 
 
-<!-- PRIVACY POLICY MODAL -->
-<div id="privacy-modal"
-     style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center; padding:20px;"
-     role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+<!-- PRIVACY POLICY (finestra). La stessa informativa è anche in privacy.html -->
+<dialog id="privacy-modal" class="privacy-dialog" aria-labelledby="privacy-modal-title">
+  <div class="dialog-body privacy-testo">
+    <form method="dialog"><button class="dialog-close" aria-label="Chiudi l'informativa privacy">×</button></form>
 
-  <div style="background:white; border-radius:20px; max-width:720px; width:100%; max-height:85vh; overflow-y:auto; padding:48px 40px; position:relative; font-family:'Jost',sans-serif;">
+    <h2 id="privacy-modal-title" class="privacy-titolo">Privacy Policy</h2>
+    <p class="privacy-kicker">Informativa ai sensi dell'art. 13 GDPR (Reg. UE 2016/679)</p>
 
-    <button onclick="document.getElementById('privacy-modal').style.display='none';"
-            style="position:absolute; top:18px; right:20px; background:none; border:none; font-size:1.6rem; cursor:pointer; color:#374151; line-height:1;"
-            aria-label="Chiudi Privacy Policy">×</button>
-
-    <h2 id="privacy-modal-title" style="font-family:'Playfair Display',serif; font-size:1.7rem; color:#111827; margin-bottom:6px;">Privacy Policy</h2>
-    <p style="color:#e8417a; font-size:0.78rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; margin-bottom:28px;">Informativa ai sensi dell'art. 13 GDPR (Reg. UE 2016/679)</p>
-
-    <h3 style="font-size:1rem; font-weight:700; color:#111827; margin:20px 0 8px;">1. Titolare del Trattamento</h3>
-    <p style="color:#374151; line-height:1.8; font-size:0.9rem;">
+    <h3>1. Titolare del Trattamento</h3>
+    <p>
       Aurora per le Marche – Associazione Culturale, con sede in Ancona (AN), Marche, Italia.<br>
-      Contatto del Titolare: <a href="mailto:info@auroraperlemarche.eu" style="color:#2563c7;">info@auroraperlemarche.eu</a> · Tel. 339 731 6559
+      Contatto del Titolare: <a href="mailto:auroraperlemarche@gmail.com">auroraperlemarche@gmail.com</a> · Tel. <a href="tel:+393312227574">331 222 7574</a>
     </p>
 
-    <h3 style="font-size:1rem; font-weight:700; color:#111827; margin:20px 0 8px;">2. Dati Raccolti e Finalità</h3>
-    <p style="color:#374151; line-height:1.8; font-size:0.9rem;">Attraverso il modulo di conosciamoci (Google Forms) raccogliamo i seguenti dati personali:</p>
-    <ul style="color:#374151; line-height:1.9; font-size:0.9rem; padding-left:20px; margin:8px 0;">
+    <h3>2. Dati Raccolti e Finalità</h3>
+    <p>Attraverso il modulo di adesione (Google Forms) raccogliamo i seguenti dati personali:</p>
+    <ul>
       <li><strong>Nome e cognome</strong> – per identificare il socio</li>
       <li><strong>Data di nascita</strong> – per verificare la maggiore età (ove richiesto)</li>
       <li><strong>Codice fiscale</strong> – per adempimenti fiscali e associativi obbligatori</li>
       <li><strong>Indirizzo email</strong> – per comunicazioni associative</li>
       <li><strong>Numero di telefono</strong> – per comunicazioni operative (facoltativo)</li>
     </ul>
-    <p style="color:#374151; line-height:1.8; font-size:0.9rem; margin-top:8px;">
+    <p>
       <strong>Finalità:</strong> gestione del rapporto associativo, adempimenti statutari e fiscali, invio di comunicazioni relative alle attività dell'associazione.
     </p>
 
-    <h3 style="font-size:1rem; font-weight:700; color:#111827; margin:20px 0 8px;">3. Base Giuridica</h3>
-    <p style="color:#374151; line-height:1.8; font-size:0.9rem;">
+    <h3>3. Base Giuridica</h3>
+    <p>
       Il trattamento è fondato su: <strong>esecuzione di un contratto</strong> (il rapporto associativo – art. 6.1.b GDPR) e <strong>obbligo legale</strong> per i dati richiesti dalla normativa fiscale e associativa (art. 6.1.c GDPR). Per le comunicazioni promozionali sulle attività dell'associazione, il trattamento è basato sul <strong>legittimo interesse</strong> dell'associazione (art. 6.1.f GDPR).
     </p>
 
-    <h3 style="font-size:1rem; font-weight:700; color:#111827; margin:20px 0 8px;">4. Destinatari e Trasferimento dei Dati</h3>
-    <p style="color:#374151; line-height:1.8; font-size:0.9rem;">
+    <h3>4. Destinatari e Trasferimento dei Dati</h3>
+    <p>
       I dati sono trattati internamente dai soli membri del direttivo autorizzati. Il modulo di iscrizione è gestito tramite <strong>Google Forms</strong> (Google LLC), i cui server possono essere ubicati anche fuori dall'UE. Google aderisce alle <em>Standard Contractual Clauses</em> della Commissione Europea, garantendo un livello di protezione adeguato. I dati non vengono ceduti né venduti a terzi per finalità commerciali.
     </p>
 
-    <h3 style="font-size:1rem; font-weight:700; color:#111827; margin:20px 0 8px;">5. Periodo di Conservazione</h3>
-    <p style="color:#374151; line-height:1.8; font-size:0.9rem;">
+    <h3>5. Periodo di Conservazione</h3>
+    <p>
       I dati sono conservati per tutta la durata del rapporto associativo e, successivamente, per il periodo previsto dagli obblighi fiscali e civilistici (generalmente 10 anni), salvo esercizio del diritto di cancellazione ove compatibile con gli obblighi di legge.
     </p>
 
-    <h3 style="font-size:1rem; font-weight:700; color:#111827; margin:20px 0 8px;">6. I Tuoi Diritti (artt. 15–22 GDPR)</h3>
-    <p style="color:#374151; line-height:1.8; font-size:0.9rem;">Hai il diritto di:</p>
-    <ul style="color:#374151; line-height:1.9; font-size:0.9rem; padding-left:20px; margin:8px 0;">
+    <h3>6. I Tuoi Diritti (artt. 15–22 GDPR)</h3>
+    <p>Hai il diritto di:</p>
+    <ul>
       <li><strong>Accesso</strong>: ottenere copia dei dati che ti riguardano</li>
       <li><strong>Rettifica</strong>: correggere dati inesatti o incompleti</li>
       <li><strong>Cancellazione</strong> ("diritto all'oblio"): richiedere la rimozione dei dati</li>
@@ -738,51 +848,26 @@
       <li><strong>Opposizione</strong>: opporti al trattamento basato su legittimo interesse</li>
       <li><strong>Portabilità</strong>: ricevere i dati in formato strutturato e leggibile da macchina</li>
     </ul>
-    <p style="color:#374151; line-height:1.8; font-size:0.9rem; margin-top:8px;">
-      Per esercitare i tuoi diritti scrivi a <a href="mailto:info@auroraperlemarche.eu" style="color:#2563c7;">info@auroraperlemarche.eu</a>. Hai inoltre il diritto di proporre reclamo al <strong>Garante per la Protezione dei Dati Personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener" style="color:#2563c7;">www.garanteprivacy.it</a>).
+    <p>
+      Per esercitare i tuoi diritti scrivi a <a href="mailto:auroraperlemarche@gmail.com">auroraperlemarche@gmail.com</a>. Hai inoltre il diritto di proporre reclamo al <strong>Garante per la Protezione dei Dati Personali</strong> (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">www.garanteprivacy.it</a>).
     </p>
 
-    <h3 style="font-size:1rem; font-weight:700; color:#111827; margin:20px 0 8px;">7. Cookie e Dati di Navigazione</h3>
-    <p style="color:#374151; line-height:1.8; font-size:0.9rem;">
+    <h3>7. Cookie e Dati di Navigazione</h3>
+    <p>
       Questo sito utilizza esclusivamente cookie tecnici necessari al funzionamento. Non vengono utilizzati cookie di profilazione o di tracciamento di terze parti, ad eccezione di quelli eventualmente generati dai widget di Google Fonts e dei link ai social network (Instagram, Facebook, YouTube), soggetti alle rispettive privacy policy.
     </p>
 
-    <div style="background:#f0f9ff; border:1px solid #bfdbfe; border-radius:12px; padding:18px 20px; margin-top:24px;">
-      <p style="color:#1e40af; font-size:0.85rem; line-height:1.7; margin:0;">
+    <div class="privacy-nota">
+      <p>
         <strong>ℹ️ Ultimo aggiornamento:</strong> Giugno 2025. Questa informativa può essere aggiornata: ti invitiamo a consultarla periodicamente. Ogni variazione sostanziale sarà comunicata via email ai soci.
       </p>
     </div>
 
-    <button onclick="document.getElementById('privacy-modal').style.display='none';"
-            style="margin-top:28px; width:100%; padding:14px; background:linear-gradient(135deg,#e8417a,#2563c7); color:white; border:none; border-radius:50px; font-family:'Jost',sans-serif; font-weight:700; font-size:0.95rem; cursor:pointer; letter-spacing:0.5px;">
-      Ho letto e capito
-    </button>
+    <form method="dialog"><button class="btn btn-primary btn-block">Ho letto e capito</button></form>
   </div>
-</div>
+</dialog>
 
-<script src="js/main.js?v=2"></script>
-<script>
-/* Menu mobile di riserva: se main.js è in cache/bloccato nel browser di Instagram, il menu funziona lo stesso */
-(function () {
-  var btn = document.querySelector('.menu-toggle');
-  var menu = document.querySelector('.nav-links');
-  if (!btn || !menu) return;
-
-  var fresh = btn.cloneNode(true);            // toglie i listener di main.js: niente doppio toggle
-  btn.parentNode.replaceChild(fresh, btn);
-  btn = fresh;
-
-  function setOpen(open) {
-    menu.classList.toggle('active', open);
-    btn.classList.toggle('active', open);
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    btn.setAttribute('aria-label', open ? 'Chiudi menu' : 'Apri menu');
-  }
-  btn.addEventListener('click', function (e) { e.preventDefault(); setOpen(!menu.classList.contains('active')); });
-  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-  window.addEventListener('resize', function () { if (window.innerWidth > 900) setOpen(false); });
-})();
-</script>
+<script src="main.js?v=4" defer></script>
 
 </body>
 </html>

@@ -1,15 +1,36 @@
 
 /* ---------- 1. VARIABILI E RESET ---------- */
 :root {
-  --rose: #ef5b06;
-  --blue: #2563c7;
+  /* Palette di riferimento: usare questi token per ogni nuovo stile */
+  --brand-blue: #2563c7;
+  --brand-blue-ink: #1e4fa3;      /* blu per testo piccolo */
+  --brand-sky: #3b95c5;           /* azzurro del logo: bottoni principali */
+  --brand-sky-dark: #2f7fab;      /* azzurro al passaggio del mouse */
+  --brand-pink: #e8417a;
+  --brand-pink-ink: #be185d;      /* rosa per testo piccolo (AA 6:1) */
+  --brand-orange: #ee4501;        /* arancione del brand: etichette e accenti (var --rose) */
+  --brand-orange-ink: #c2410c;    /* arancione più scuro, se serve più contrasto sul testo piccolo */
+  --ink: #111827;
+  --ink-2: #374151;
+  --muted: #6b7280;               /* grigio minimo per testo su bianco (AA 4.8:1) */
+  --wa: #25D366;
+  --wa-ink: #0b3d1f;              /* testo sui bottoni WhatsApp (AA 6.2:1) */
+  --radius-card: 16px;
+  --radius-section: 24px;
+  --shadow-card: 0 8px 30px rgba(17, 24, 39, 0.08);
+  --gradient: linear-gradient(135deg, #e8417a 0%, #2563c7 100%);
+  --gradient-strong: linear-gradient(135deg, #be185d 0%, #1e4fa3 100%); /* sfondo per testo bianco */
+
+  /* Nomi storici, mantenuti per il CSS esistente */
+  --rose: var(--brand-orange);
+  --pink: var(--brand-pink);
+  --blue: var(--brand-blue);
   --blue-light: #4f8ef7;
   --gold: #f0c040;
-  --dark: #111827;
-  --mid: #374151;
+  --dark: var(--ink);
+  --mid: var(--ink-2);
   --soft: #f7f4f0;
   --white: #ffffff;
-  --gradient: linear-gradient(135deg, #e8417a 0%, #2563c7 100%);
 }
 
 * {
@@ -20,12 +41,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px; /* le ancore non finiscono sotto la navbar sticky */
 }
 
 body {
   font-family: 'Jost', sans-serif;
-  background: linear-gradient(160deg, #eff6ff 0%, #fdf2f7 20%, #ffffff 45%, #f9f6ff 70%, #f7f4f0 100%);
-  background-repeat: no-repeat;
+  background: #fff; /* tutte le sezioni su bianco; le sfumature restano solo nell'apertura (#home) */
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -169,6 +190,10 @@ body {
   align-items: center;
   overflow: hidden;
   padding: 80px 5vw 60px;
+  /* sfumatura dell'apertura; in basso sfuma nel bianco delle sezioni successive */
+  background:
+    linear-gradient(to bottom, rgba(255, 255, 255, 0) 70%, #fff 100%),
+    linear-gradient(160deg, #eff6ff 0%, #f6f2fb 45%, #fdf2f7 75%, #ffffff 100%);
 }
 
 .hero-orb {
@@ -212,7 +237,7 @@ body {
   margin-bottom: 32px;
   padding: 8px 18px;
   background: white;
-  border: 1px solid rgba(232, 65, 122, 0.3);
+  border: 0;
   border-radius: 100px;
   box-shadow: 0 4px 20px rgba(232, 65, 122, 0.12);
   color: var(--rose);
@@ -235,12 +260,11 @@ body {
 
 .hero-title {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(2rem, 5.2vw, 4.2rem);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 900;
-  line-height: 1.3;
-  margin-bottom: 36px;
+  line-height: 1.1;
+  margin: 0 0 20px;
   color: var(--dark);
-  white-space: nowrap;
 }
 
 
@@ -339,7 +363,8 @@ body {
   transform: translateX(-4px);
 }
 
-.value-pill strong {
+.value-pill strong,
+.value-pill h3 {
   display: block;
   margin-bottom: 4px;
   font-size: 1rem;
@@ -381,9 +406,11 @@ section {
   padding: 100px 5vw;
 }
 
+/* Etichetta sopra il titolo di sezione: stessa distanza dal titolo (14px) in tutte le sezioni */
 .section-label {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   margin-bottom: 14px;
   font-size: 0.75rem;
@@ -417,18 +444,16 @@ h2 em {
   color: #3061c3;
 }
 
-/* Intestazioni centrate */
+/* Intestazioni centrate: stessa distanza (48px) tra intestazione e contenuto in tutte le sezioni */
 .direttivo-header,
-.section-label,
 .live-title,
 .live-header,
 .attivita-header {
   max-width: 600px;
   margin-left: auto;
   margin-right: auto;
-  margin-bottom: 64px;
+  margin-bottom: 48px;
   text-align: center;
-  justify-content: center;
 }
 
 .section-tesseramento {
@@ -460,32 +485,88 @@ h2 em {
   margin: 0 auto;
 }
 
-/* Tablet: 2 per riga (2+2, mai 3+1) */
+/* I due componenti senza carica stanno sotto le due card centrali, stessa larghezza */
+.board-grid-members {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.board-grid-members > :first-child { grid-column: 2; }
+
+/* Tablet: 2 per riga (2+2, mai 3+1), card in proporzione da carta da gioco */
 @media (max-width: 1000px) {
-  .board-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .board-grid,
+  .board-grid-members {
+    grid-template-columns: repeat(2, minmax(0, 300px));
+    justify-content: center;
   }
+  .board-grid-members > :first-child { grid-column: auto; }
 }
 
 /* Mobile: 1 per riga */
 @media (max-width: 600px) {
-  .board-grid {
-    grid-template-columns: 1fr;
+  .board-grid,
+  .board-grid-members {
+    grid-template-columns: minmax(0, 300px);
   }
 }
 
-.board-card {
+/* ===== Card che si girano come carte da gioco =====
+   <article data-flip> = contenitore con la prospettiva
+     .card-inner       = ruota di 180° quando l'article ha .is-flipped
+       .card-front     = profilo (testo vero, letto da tutti)
+       .card-back      = carta da gioco (decorativa)
+     .card-flip        = pulsante trasparente sopra tutta la card */
+.board-card,
+.board-card-member {
   position: relative;
-  overflow: hidden;
-  padding: 36px 28px;
-  background: white;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 24px;
+  display: grid;
+  perspective: 1400px;
   text-align: center;
-  transition: transform 0.3s, box-shadow 0.3s;
+  transition: transform 0.3s;
 }
 
-.board-card::before {
+/* I componenti senza carica hanno poco testo: la card prende comunque la forma di una carta */
+.board-card-member { aspect-ratio: 5 / 7; }
+
+.card-inner {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.is-flipped .card-inner { transform: rotateY(180deg); }
+
+/* fronte e retro occupano la stessa cella: la card è alta quanto il più alto dei due */
+.card-face {
+  grid-area: 1 / 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.3s;
+}
+
+.card-front {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  transform: rotateY(0deg); /* serve a Safari per nascondere bene il retro */
+}
+.board-card .card-front { padding: 36px 28px; border-radius: 24px; }
+.board-card-member .card-front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 16px;
+  border-radius: 24px;
+}
+
+/* striscia colorata in alto */
+.card-front::before {
   content: '';
   position: absolute;
   top: 0;
@@ -493,17 +574,169 @@ h2 em {
   right: 0;
   height: 5px;
 }
+/* indizio: la card si può girare */
+.card-front::after {
+  content: '↻';
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--muted);
+}
 
-.board-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+@media (hover: hover) {
+  .board-card:hover,
+  .board-card-member:hover { transform: translateY(-6px); }
+  .board-card:hover .card-face,
+  .board-card-member:hover .card-face { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12); }
+}
+
+.card-flip {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.card-flip:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 4px; }
+
+.flip-hint {
+  margin-top: -10px;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
 /* Colori per carica */
-.board-card.presidente::before { background: var(--gradient); }
-.board-card.segretario::before { background: linear-gradient(90deg, #2563c7, #4f8ef7); }
-.board-card.onorario::before   { background: linear-gradient(90deg, #f0c040, #fb923c); }
-.board-card.tesoriere::before  { background: linear-gradient(90deg, #10b981, #34d399); }
+.board-card.presidente .card-front::before { background: var(--gradient); }
+.board-card.segretario .card-front::before { background: linear-gradient(90deg, #2563c7, #4f8ef7); }
+.board-card.onorario .card-front::before   { background: linear-gradient(90deg, #f0c040, #fb923c); }
+.board-card.tesoriere .card-front::before  { background: linear-gradient(90deg, #10b981, #34d399); }
+.board-card-member .card-front::before     { height: 3px; background: linear-gradient(90deg, rgba(232, 65, 122, 0.4), rgba(37, 99, 199, 0.4)); }
+
+/* ----- Retro: la carta da gioco ----- */
+.card-back {
+  --pc: var(--ink);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 56px 20px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 1px solid rgba(17, 24, 39, 0.14);
+  border-radius: 24px;
+  color: var(--pc);
+  transform: rotateY(180deg);
+  container-type: inline-size; /* il seme grande si misura sulla larghezza della carta */
+}
+/* Colori delle carte: --pc = colore principale (indici e nome della carta),
+   --pc-acc = colore d'accento (simbolo sopra la foto, cornice della foto, seme in filigrana) */
+.pc-palumbo     { --pc: #1E2022; --pc-acc: #B45309; } /* Re di picche: antracite + oro antico */
+.pc-bonci       { --pc: #B91C1C; --pc-acc: #E11D48; } /* Regina di cuori: cremisi + rosa antico */
+.pc-loffreda    { --pc: #B91C1C; --pc-acc: #D97706; } /* Jolly: cremisi e antracite + oro */
+.pc-simoni      { --pc: #9A3412; --pc-acc: #B45309; } /* Re di quadri: mattone + bronzo */
+.pc-mataloni    { --pc: #1E2022; --pc-acc: #0F766E; } /* Asso di fiori: antracite + petrolio */
+.pc-dehtyaryova { --pc: #1E2022; --pc-acc: #1E40AF; } /* Regina di picche: antracite + blu profondo */
+
+/* cornice interna */
+.card-back::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 16px;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+/* simboli dei semi: font di sistema, ovunque disponibili */
+.pc-corner i,
+.pc-mark,
+.pc-figure {
+  font-family: 'Segoe UI Symbol', 'Apple Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', sans-serif;
+  font-style: normal;
+}
+
+.pc-corner {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+.pc-corner b { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 900; }
+.pc-corner i { margin-top: 2px; font-size: 1.2rem; }
+.pc-corner--end { top: auto; left: auto; bottom: 18px; right: 20px; transform: rotate(180deg); }
+.pc-corner--joker b {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* seme grande in filigrana */
+.pc-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rem;   /* browser vecchi */
+  font-size: 160cqw;  /* seme grande quasi quanto la carta */
+  line-height: 1;
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+.pc-figure { position: relative; font-size: 2rem; line-height: 1; }
+.pc-figure,
+.pc-mark { color: var(--pc-acc, currentColor); }
+.pc-loffreda .pc-title { color: #1E2022; }          /* il Jolly mescola i due colori */
+.pc-loffreda .pc-title small { color: var(--pc); }
+
+.pc-photo {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 3px solid var(--pc-acc, currentColor);
+  box-shadow: 0 0 0 4px #fffdf8, 0 0 0 5px var(--pc-acc, currentColor);
+}
+
+.pc-title {
+  position: relative;
+  margin-top: 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.pc-title small { display: block; font-size: 0.85rem; font-style: normal; letter-spacing: 1px; }
+
+.pc-name {
+  position: relative;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
 
 .board-card.presidente .board-avatar { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
 .board-card.segretario .board-avatar { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
@@ -552,8 +785,7 @@ h2 em {
   color: var(--dark);
 }
 
-.board-card > p,
-.board-card-member > p {
+.card-front > p {
   font-size: 0.85rem;
   font-weight: 300;
   line-height: 1.7;
@@ -574,7 +806,7 @@ h2 em {
   font-weight: 600;
   letter-spacing: 2.5px;
   text-transform: uppercase;
-  color: #9ca3af;
+  color: var(--muted);
   white-space: nowrap;
 }
 
@@ -584,40 +816,6 @@ h2 em {
   flex: 1;
   height: 1px;
   background: rgba(0, 0, 0, 0.08);
-}
-
-.board-grid-members {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 16px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.board-card-member {
-  position: relative;
-  overflow: hidden;
-  padding: 22px 16px;
-  background: white;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 18px;
-  text-align: center;
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.board-card-member::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, rgba(232, 65, 122, 0.4), rgba(37, 99, 199, 0.4));
-}
-
-.board-card-member:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.09);
 }
 
 .board-avatar-sm {
@@ -644,11 +842,11 @@ h2 em {
 .member-role-label {
   display: block;
   margin-bottom: 5px;
-  font-size: 0.62rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #9ca3af;
+  color: var(--muted);
 }
 
 .board-card-member h4 {
@@ -668,7 +866,6 @@ h2 em {
 
 .attivita-header {
   max-width: 600px;
-  margin-bottom: 60px;
 }
 
 /* BENTO: 2 colonne, la prima card occupa tutta la riga */
@@ -885,10 +1082,6 @@ h2 em {
 
 /* Telefono: UNA card per riga (questo era il problema) */
 @media (max-width: 700px) {
-  .attivita-header {
-    margin-bottom: 36px;
-  }
-
   .activities-grid {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -941,7 +1134,6 @@ h2 em {
 
 .live-header {
   max-width: 700px;
-  margin-bottom: 60px;
 }
 
 .live-intro {
@@ -955,10 +1147,11 @@ h2 em {
 .live-banner {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 64px;
   align-items: center;
-  max-width: 1200px;
+  text-align: center;
+  max-width: 880px;
   margin: 0 auto;
   padding: 56px 48px;
   background: linear-gradient(135deg, #1a0a0a 0%, #982d2d 40%, #1d1d21 100%);
@@ -1000,14 +1193,14 @@ h2 em {
   gap: 8px;
   margin-bottom: 28px;
   padding: 7px 16px;
-  background: rgba(255, 0, 0, 0.15);
-  border: 1px solid rgba(255, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 100px;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #ff4444;
+  color: #ffffff;
 }
 
 .live-badge .dot {
@@ -1042,8 +1235,11 @@ h2 em {
   font-size: 0.95rem;
   font-weight: 300;
   line-height: 1.85;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.85);
 }
+
+.live-text p:not(:last-of-type) { margin-bottom: 14px; }
+.live-text .live-curatore strong { font-weight: 600; color: #fff; }
 
 .btn-youtube {
   position: relative;
@@ -1052,7 +1248,7 @@ h2 em {
   align-items: center;
   gap: 10px;
   padding: 15px 32px;
-  background: #ff0000;
+  background: #cc0000;
   border-radius: 50px;
   box-shadow: 0 8px 30px rgba(255, 0, 0, 0.4);
   color: white;
@@ -1066,8 +1262,8 @@ h2 em {
 
 .btn-youtube:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(255, 0, 0, 0.55);
-  background: #cc0000;
+  box-shadow: 0 12px 40px rgba(204, 0, 0, 0.55);
+  background: #a30000;
 }
 
 .btn-youtube svg {
@@ -1112,7 +1308,7 @@ h2 em {
 }
 
 .conosciamoci-header {
-  margin-bottom: 56px;
+  margin-bottom: 48px;
 }
 
 .conosciamoci-layout {
@@ -1377,32 +1573,41 @@ h2 em {
     padding: 40px 20px 20px;
   }
 
-  /* Hamburger */
+}
+
+
+/* ---------- 12. NAVIGAZIONE MOBILE (fino a 1024px) ---------- */
+/* Spostato qui dagli stili inline di index.html: vale per tutte le pagine che usano style.css */
+.nav-links a.nav-cta {
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--brand-sky);
+  color: #fff;
+  font-weight: 600;
+}
+.nav-links a.nav-cta::after { display: none; }
+.nav-links a.nav-cta:hover { color: #fff; background: var(--brand-sky-dark); box-shadow: 0 6px 18px rgba(59, 149, 197, 0.35); }
+
+@media (max-width: 1024px) {
+  .navbar { padding: 0 16px; }
+
   .menu-toggle {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 5px;
+    width: 44px;
+    height: 44px;
     padding: 0;
-    background: transparent;
-    border: none;
-    cursor: pointer;
     z-index: 1002;
+    -webkit-tap-highlight-color: transparent;
   }
-
-  .menu-toggle .bar {
-    width: 25px;
-    height: 3px;
-    background-color: var(--dark, #333);
-    border-radius: 2px;
-    transition: 0.3s;
-  }
-
-  /* Animazione a "X" */
+  .menu-toggle .bar { width: 25px; height: 3px; background-color: var(--dark); border-radius: 2px; transition: 0.3s; }
   .menu-toggle.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
   .menu-toggle.active .bar:nth-child(2) { opacity: 0; }
   .menu-toggle.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
-  /* Menu a tendina */
   .nav-links {
     position: absolute;
     top: 70px;
@@ -1412,29 +1617,17 @@ h2 em {
     align-items: stretch;
     gap: 0;
     width: 100%;
-    margin: 0;
-    padding: 0;
-    background-color: #ffffff;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+    background: #fff;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
-    list-style: none;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-10px);
-    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
   }
-
-  .nav-links.active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-  }
-
-  .nav-links li {
-    width: 100%;
-    text-align: left;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  }
-
+  .nav-links.active { opacity: 1; visibility: visible; transform: none; }
+  .nav-links li { width: 100%; text-align: left; border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
   .nav-links a {
     display: block;
     width: 100%;
@@ -1443,16 +1636,297 @@ h2 em {
     font-weight: 600;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: var(--dark, #111827);
-    transition: background 0.2s, color 0.2s;
+    color: var(--dark);
   }
+  .nav-links a:hover { background: rgba(232, 65, 122, 0.04); color: var(--rose); }
+  .nav-links a::after { display: none; }
+  .nav-links li:last-child { border-bottom: 0; }
+  .nav-links a.nav-cta { width: auto; margin: 0.75rem 1.5rem 1rem; text-align: center; }
+}
 
-  .nav-links a:hover {
-    background: rgba(232, 65, 122, 0.04);
-    color: var(--rose, #e8417a);
-  }
 
-  .nav-links a::after {
-    display: none;
+/* ---------- 13. COMPONENTI COMUNI ---------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 2000;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 999px;
+  font-family: 'Jost', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible,
+.btn-referente:focus-visible,
+.form-btn:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 3px; }
+.btn-primary { background: var(--brand-sky); color: #fff; box-shadow: 0 8px 24px rgba(59, 149, 197, 0.35); }
+.btn-primary:hover { background: var(--brand-sky-dark); box-shadow: 0 12px 30px rgba(59, 149, 197, 0.45); }
+.btn-azzurro { background: var(--brand-sky); color: #000; box-shadow: 0 8px 24px rgba(59, 149, 197, 0.35); }
+.btn-azzurro:hover { background: var(--brand-sky-dark); }
+.btn-whatsapp { background: var(--wa); color: var(--wa-ink); box-shadow: 0 8px 22px rgba(37, 211, 102, 0.3); }
+.btn-ghost { background: #fff; color: var(--brand-blue-ink); border: 1.5px solid rgba(37, 99, 199, 0.35); }
+.btn-block { width: 100%; margin-top: 28px; }
+
+.section-head {
+  max-width: 700px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+.section-head .section-label { margin-bottom: 14px; }
+.in-breve .section-head { max-width: 960px; }
+
+
+/* ---------- 14. HERO, IN BREVE, VALORI ---------- */
+/* Coppie di bottoni (apertura e "Ti rispecchi in questi valori?"): due colonne uguali,
+   quindi i due bottoni hanno sempre la stessa larghezza; su telefono uno sotto l'altro */
+.hero-cta,
+.partecipa-azioni {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 300px));
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+.hero-cta { margin-top: 2rem; }
+@media (max-width: 680px) {
+  .hero-cta,
+  .partecipa-azioni { grid-template-columns: minmax(0, 320px); }
+}
+
+/* Telefono: apertura più compatta, così i bottoni entrano nel primo schermo */
+@media (max-width: 600px) {
+  #home { padding-top: 40px; padding-bottom: 48px; }
+  .hero-tag { margin-bottom: 8px; padding: 6px 14px; font-size: 0.7rem; letter-spacing: 1.5px; }
+  #home .hero-logo { width: 96px; height: 96px; margin-top: 12px; margin-bottom: 8px; }
+  .hero-title { margin-bottom: 12px; }
+  #home p.hero-desc { font-size: 1.02rem; line-height: 1.7; } /* p.: deve battere lo stile inline di index.html */
+  .hero-cta { margin-top: 1.25rem; }
+}
+
+.fatti {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.fatti > div {
+  padding: 16px 20px;
+  background: #fff;
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.fatti dt {
+  margin-bottom: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fatti dd { font-weight: 600; line-height: 1.5; color: var(--ink); }
+
+.section-header { margin-bottom: 48px; text-align: center; }
+.valori-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.value-pill h3 { font-family: 'Jost', sans-serif; font-weight: 700; }
+
+/* Card valore: immagine e testo uniti in un'unica card, sempre della stessa larghezza */
+.valore-col {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.valore-img { margin: 0; }
+.valore-img img { display: block; width: 100%; height: auto; }
+.valore-col .value-pill {
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  padding: 20px 22px 22px 34px;
+  border-radius: 0;
+  box-shadow: none;
+}
+.valore-col .value-pill::before { border-radius: 0; }
+.valore-col .value-pill:hover { transform: none; }
+@media (hover: hover) {
+  .valore-col:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(17, 24, 39, 0.12); }
+}
+
+.partecipa-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 1200px;
+  margin: 3rem auto 0;
+  padding: 2.5rem;
+  background: #fff;
+  border: 1px solid rgba(37, 99, 199, 0.15);
+  border-radius: var(--radius-section);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+.partecipa-banner h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--ink); }
+.partecipa-banner p { max-width: 700px; color: var(--ink-2); line-height: 1.6; }
+
+
+/* ---------- 15. ATTIVITÀ, CONOSCIAMOCI, FAQ ---------- */
+.attivita-sub {
+  max-width: 1200px;
+  margin: 4.5rem auto 2rem;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  text-align: center;
+  color: var(--ink);
+}
+.attivita-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.attivita-card {
+  padding: 2rem;
+  background: var(--soft);
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  border-radius: var(--radius-card);
+}
+.attivita-card h4 { margin-bottom: 0.6rem; font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--ink); }
+.attivita-card p,
+.attivita-card li { color: var(--ink-2); line-height: 1.7; }
+.attivita-card ul { margin-top: 0.75rem; padding-left: 1.1rem; }
+.attivita-card a { color: var(--brand-blue-ink); }
+
+.form-title { margin-bottom: 12px; font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--ink); }
+.form-intro { margin-bottom: 10px; color: var(--ink-2); }
+.form-quota { margin-bottom: 20px; color: var(--ink-2); }
+.form-quota strong { color: var(--brand-blue-ink); }
+.form-btn {
+  display: inline-block;
+  padding: 15px 36px;
+  border: 0;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #3a47b7, #2563c7);
+  box-shadow: 0 8px 25px rgba(37, 99, 199, 0.35);
+  color: #fff;
+  font-family: 'Jost', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.form-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-list details {
+  background: #fff;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+.faq-list summary {
+  position: relative;
+  padding: 18px 52px 18px 22px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: '+';
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  color: var(--brand-blue);
+}
+.faq-list details[open] summary::after { content: '–'; }
+.faq-list details p { padding: 0 22px 20px; color: var(--ink-2); line-height: 1.7; }
+
+
+/* ---------- 16. FOOTER E PRIVACY ---------- */
+.footer-title { margin-bottom: 16px; font-size: 1.1rem; font-weight: 600; color: #fff; }
+.site-footer address { font-style: normal; line-height: 1.8; }
+
+.privacy-dialog {
+  margin: auto; /* il reset "* { margin: 0 }" altrimenti toglie la centratura nativa del <dialog> */
+  width: min(720px, calc(100% - 32px));
+  max-height: 85vh;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  overflow: auto;
+}
+.privacy-dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+.dialog-body { position: relative; padding: 48px 40px; font-family: 'Jost', sans-serif; }
+.dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  padding: 4px 8px;
+  background: none;
+  border: 0;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.privacy-testo .privacy-titolo { margin-bottom: 6px; font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--ink); }
+.privacy-kicker { margin-bottom: 28px; font-size: 0.78rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--brand-pink-ink); }
+.privacy-testo h2:not(.privacy-titolo),
+.privacy-testo h3 { margin: 20px 0 8px; font-family: 'Jost', sans-serif; font-size: 1rem; font-weight: 700; color: var(--ink); }
+.privacy-testo p,
+.privacy-testo li { font-size: 0.9rem; line-height: 1.8; color: var(--ink-2); }
+.privacy-testo ul { margin: 8px 0; padding-left: 20px; }
+.privacy-testo a { color: var(--brand-blue-ink); }
+.privacy-nota { margin-top: 24px; padding: 18px 20px; background: #f0f9ff; border: 1px solid #bfdbfe; border-radius: 12px; }
+.privacy-nota p { margin: 0; font-size: 0.85rem; color: #1e40af; }
+@media (max-width: 600px) {
+  .dialog-body { padding: 40px 20px 24px; }
+}
+
+
+/* ---------- 17. MENO MOVIMENTO SE RICHIESTO DAL SISTEMA ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
