@@ -491,7 +491,7 @@ h2 em {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
   max-width: 1200px;
-  margin: 0 auto;
+  margin: 72px auto 0; /* stacco dalle cariche sopra */
 }
 .board-grid-members > :first-child { grid-column: 2; }
 
@@ -793,31 +793,6 @@ h2 em {
 }
 
 /* Membri senza carica */
-.members-divider {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  max-width: 1200px;
-  margin: 48px auto 32px;
-}
-
-.members-divider span {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.members-divider::before,
-.members-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: rgba(0, 0, 0, 0.08);
-}
-
 .board-avatar-sm {
   display: flex;
   align-items: center;
@@ -1748,6 +1723,8 @@ h2 em {
   color: var(--muted);
 }
 .fatti dd { font-weight: 600; line-height: 1.5; color: var(--ink); }
+.fatti dd a { color: var(--brand-blue-ink); text-decoration: underline; text-underline-offset: 3px; }
+.fatti dd a:hover { color: var(--brand-blue); }
 
 .section-header { margin-bottom: 48px; text-align: center; }
 .valori-grid {
