@@ -614,11 +614,13 @@ h2 em {
 }
 
 /* Colori per carica */
-.board-card.presidente .card-front::before { background: var(--gradient); }
-.board-card.segretario .card-front::before { background: linear-gradient(90deg, #2563c7, #4f8ef7); }
-.board-card.onorario .card-front::before   { background: linear-gradient(90deg, #f0c040, #fb923c); }
-.board-card.tesoriere .card-front::before  { background: linear-gradient(90deg, #10b981, #34d399); }
+.board-card.presidente .card-front::before { background: linear-gradient(90deg, #2563c7, #4f8ef7); }   /* blu */
+.board-card.segretario .card-front::before { background: linear-gradient(90deg, #dc2626, #ef4444); }   /* rosso */
+.board-card.onorario .card-front::before   { background: linear-gradient(90deg, #f0c040, #fb923c); }   /* oro-arancio */
+.board-card.tesoriere .card-front::before  { background: linear-gradient(90deg, #10b981, #34d399); }   /* verde */
 .board-card-member .card-front::before     { height: 3px; background: linear-gradient(90deg, rgba(232, 65, 122, 0.4), rgba(37, 99, 199, 0.4)); }
+.board-card-member.mataloni .card-front::before    { height: 5px; background: var(--gradient); }        /* rosa-blu */
+.board-card-member.dehtyaryova .card-front::before { height: 5px; background: linear-gradient(90deg, #0057b7 50%, #ffd700 50%); } /* bandiera ucraina */
 
 /* ----- Retro: la carta da gioco ----- */
 .card-back {
@@ -640,12 +642,13 @@ h2 em {
 }
 /* Colori delle carte: --pc = colore principale (indici e nome della carta),
    --pc-acc = colore d'accento (simbolo sopra la foto, cornice della foto, seme in filigrana) */
-.pc-palumbo     { --pc: #1E2022; --pc-acc: #B45309; } /* Re di picche: antracite + oro antico */
-.pc-bonci       { --pc: #B91C1C; --pc-acc: #E11D48; } /* Regina di cuori: cremisi + rosa antico */
-.pc-loffreda    { --pc: #B91C1C; --pc-acc: #D97706; } /* Jolly: cremisi e antracite + oro */
-.pc-simoni      { --pc: #9A3412; --pc-acc: #B45309; } /* Re di quadri: mattone + bronzo */
-.pc-mataloni    { --pc: #1E2022; --pc-acc: #0F766E; } /* Asso di fiori: antracite + petrolio */
-.pc-dehtyaryova { --pc: #1E2022; --pc-acc: #1E40AF; } /* Regina di picche: antracite + blu profondo */
+/* stessi colori della striscia sul fronte della card */
+.pc-palumbo     { --pc: #1E4FA3; --pc-acc: #2563C7; } /* blu */
+.pc-bonci       { --pc: #B91C1C; --pc-acc: #DC2626; } /* rosso */
+.pc-loffreda    { --pc: #B45309; --pc-acc: #F59E0B; } /* oro-arancio */
+.pc-simoni      { --pc: #047857; --pc-acc: #10B981; } /* verde */
+.pc-mataloni    { --pc: #BE185D; --pc-acc: #2563C7; } /* rosa + blu */
+.pc-dehtyaryova { --pc: #0057B7; --pc-acc: #FFD700; } /* blu + giallo dell'Ucraina */
 
 /* cornice interna */
 .card-back::before {
@@ -703,8 +706,6 @@ h2 em {
 .pc-figure { position: relative; font-size: 2rem; line-height: 1; }
 .pc-figure,
 .pc-mark { color: var(--pc-acc, currentColor); }
-.pc-loffreda .pc-title { color: #1E2022; }          /* il Jolly mescola i due colori */
-.pc-loffreda .pc-title small { color: var(--pc); }
 
 .pc-photo {
   position: relative;
@@ -737,13 +738,13 @@ h2 em {
   color: var(--ink-2);
 }
 
-.board-card.presidente .board-avatar { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
-.board-card.segretario .board-avatar { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+.board-card.presidente .board-avatar { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+.board-card.segretario .board-avatar { background: linear-gradient(135deg, #fee2e2, #fecaca); }
 .board-card.onorario .board-avatar   { background: linear-gradient(135deg, #fef3c7, #fde68a); }
 .board-card.tesoriere .board-avatar  { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
 
-.board-card.presidente .board-role { color: var(--rose); }
-.board-card.segretario .board-role { color: var(--blue); }
+.board-card.presidente .board-role { color: var(--blue); }
+.board-card.segretario .board-role { color: #dc2626; }
 .board-card.onorario .board-role   { color: #d97706; }
 .board-card.tesoriere .board-role  { color: #059669; }
 

@@ -3,7 +3,8 @@
 Instagram -> bozze di articoli per www.auroraperlemarche.eu
 
 Cosa fa, per ogni post nuovo del profilo (letto da Feedframer):
-  1. scarica l'immagine nel sito (img/instagram/), ridimensionata e senza metadati;
+  1. scarica l'immagine nel sito (img/instagram/), ridimensionata, senza metadati,
+     convertita in WebP e con un nome SEO (data-parole-del-titolo.webp);
   2. chiede a Claude (claude-haiku-5-5) titolo, sottotitolo, riassunto e testo,
      usando SOLO la didascalia e l'immagine del post;
   3. crea la pagina notizie/AAAA-MM-GG-titolo.html con meta tag per Google e social;
@@ -167,9 +168,9 @@ def scarica_immagine(url: str) -> Image.Image:
     return img
 
 
-def jpeg_bytes(img: Image.Image) -> bytes:
+def webp_bytes(img: Image.Image) -> bytes:
     buf = io.BytesIO()
-    img.save(buf, "JPEG", quality=84, optimize=True, progressive=True)
+    img.save(buf, "WEBP", quality=82, method=6)  # method=6: compressione migliore
     return buf.getvalue()
 
 
@@ -222,15 +223,15 @@ class Alt(BaseModel):
     testo_alternativo: str
 
 
-def chiedi_alt(client: anthropic.Anthropic, img_jpeg: bytes) -> str:
+def chiedi_alt(client: anthropic.Anthropic, img_webp: bytes) -> str:
     """Chiamata separata: vede SOLO l'immagine, cosi' l'articolo non puo' prendere fatti dalla grafica."""
     resp = client.messages.parse(
         model=MODEL,
         max_tokens=2000,
         system=SYSTEM_ALT,
         messages=[{"role": "user", "content": [
-            {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
-                                         "data": base64.standard_b64encode(img_jpeg).decode()}},
+            {"type": "image", "source": {"type": "base64", "media_type": "image/webp",
+                                         "data": base64.standard_b64encode(img_webp).decode()}},
             {"type": "text", "text": "Scrivi il testo alternativo di questa immagine."}]}],
         output_format=Alt,
     )
@@ -239,7 +240,7 @@ def chiedi_alt(client: anthropic.Anthropic, img_jpeg: bytes) -> str:
     return resp.parsed_output.testo_alternativo.strip()[:200]
 
 
-def chiedi_articolo(client: anthropic.Anthropic, p: dict, img_jpeg: bytes | None,
+def chiedi_articolo(client: anthropic.Anthropic, p: dict, img_webp: bytes | None,
                     data_post: dt.date) -> Articolo:
     didascalia = (p.get("caption") or "").strip()
     # impedisce che la didascalia "chiuda" il suo contenitore
@@ -269,7 +270,7 @@ def chiedi_articolo(client: anthropic.Anthropic, p: dict, img_jpeg: bytes | None
     return Articolo(titolo=t.titolo.strip(), sottotitolo=t.sottotitolo.strip(),
                     riassunto=t.riassunto.strip(),
                     paragrafi=[x.strip() for x in t.paragrafi if x.strip()],
-                    testo_alternativo=chiedi_alt(client, img_jpeg) if img_jpeg else "")
+                    testo_alternativo=chiedi_alt(client, img_webp) if img_webp else "")
 
 
 PAROLE_NOTE = {"aurora", "per", "le", "marche", "associazione", "instagram", "il", "la", "lo", "l",
@@ -455,7 +456,7 @@ def pagina_articolo(art: Articolo, p: dict, data_post: dt.date, slug_file: str,
   <main id="contenuto">
   <article class="article-wrap">
     <header class="article-hero">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> » <a href="../rassegna-stampa.html">Rassegna stampa</a> » Dal nostro Instagram</nav>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> » <a href="../rassegna-stampa.html">Rassegna stampa</a> » Articolo</nav>
       <h1>{esc(art.titolo)}</h1>
       <h2 class="article-sub">{esc(art.sottotitolo)}</h2>
       <p class="article-meta"><time datetime="{data_post.isoformat()}">{data_italiana(data_post)}</time> · Dal profilo Instagram di Aurora per le Marche</p>
@@ -484,7 +485,7 @@ def pagina_articolo(art: Articolo, p: dict, data_post: dt.date, slug_file: str,
 
 def scheda_rassegna(pid: str, art: Articolo, data_post: dt.date, pagina_rel: str,
                     img_rel: str | None) -> str:
-    img = img_rel or "img/logo-aurora-per-le-marche-360.png"
+    img = img_rel or "img/logo-aurora-per-le-marche-360.webp"
     cls = "" if img_rel else ' class="press-logo"'
     alt = art.testo_alternativo.strip() or art.titolo
     return f"""      <!-- ig:{pid} -->
@@ -493,7 +494,7 @@ def scheda_rassegna(pid: str, art: Articolo, data_post: dt.date, pagina_rel: str
           <img{cls} src="{esc(img)}" alt="{esc(alt)}" loading="lazy" width="400" height="260">
         </a>
         <div class="press-body">
-          <span class="press-source">Dal nostro Instagram</span>
+          <span class="press-source">Articolo</span>
           <h2 class="press-title"><a href="{pagina_rel}">{esc(art.titolo)}</a></h2>
           <time class="press-date" datetime="{data_post.isoformat()}">{data_italiana(data_post)}</time>
           <a href="{pagina_rel}" class="press-more">Leggi l'articolo »</a>
@@ -548,22 +549,23 @@ def elabora_post(client: anthropic.Anthropic, p: dict) -> dict:
     url_img = url_immagine(p)
     if url_img:
         img = scarica_immagine(url_img)
-    img_jpeg = jpeg_bytes(img) if img else None
+    img_webp = webp_bytes(img) if img else None
 
-    art = chiedi_articolo(client, p, img_jpeg, data_post)
+    art = chiedi_articolo(client, p, img_webp, data_post)
     didascalia = p.get("caption") or ""
     avvisi = controlli_automatici(art, didascalia) + verifica_fedelta(client, art, didascalia)
 
+    # nome SEO: solo minuscole, numeri e trattini (es. 2026-12-14-raccolta-firme-ad-ancona)
     base = f"{data_post.isoformat()}-{slugify(art.titolo)}"
     nome, n = base, 2
-    while (PAGES_DIR / f"{nome}.html").exists() or (IMG_DIR / f"{nome}.jpg").exists():
+    while (PAGES_DIR / f"{nome}.html").exists() or (IMG_DIR / f"{nome}.webp").exists():
         nome, n = f"{base}-{n}", n + 1
 
     img_rel = None
-    if img_jpeg:
+    if img_webp:
         IMG_DIR.mkdir(parents=True, exist_ok=True)
-        (IMG_DIR / f"{nome}.jpg").write_bytes(img_jpeg)
-        img_rel = f"img/instagram/{nome}.jpg"
+        (IMG_DIR / f"{nome}.webp").write_bytes(img_webp)
+        img_rel = f"img/instagram/{nome}.webp"
 
     PAGES_DIR.mkdir(parents=True, exist_ok=True)
     file_pagina = f"{nome}.html"
