@@ -1,0 +1,8 @@
+# Chiavi segrete: mai su GitHub
+.env
+.env.*
+!.env.esempio
+
+# File temporanei di Python
+__pycache__/
+*.pyc

@@ -1,0 +1,90 @@
+# Ogni giorno controlla i nuovi post Instagram e prepara le bozze degli articoli
+# in una pull request. Niente va online finché la pull request non viene approvata (Merge).
+name: Articoli da Instagram
+
+on:
+  schedule:
+    - cron: "15 6 * * *"   # ogni giorno alle 6:15 UTC (7:15 in inverno, 8:15 in estate)
+  workflow_dispatch:       # pulsante "Run workflow" per lanciarlo a mano
+    inputs:
+      escludi:
+        description: "Per SCARTARE un articolo: incolla il link del post Instagram. Lascia vuoto per un controllo normale."
+        required: false
+        default: ""
+      limite:
+        description: "Quanti post nuovi trasformare al massimo (vuoto = tutti)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: instagram-articoli
+  cancel-in-progress: false
+
+jobs:
+  bozze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BRANCH: instagram-bozze
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installa le librerie
+        run: pip install -r scripts/requirements.txt
+
+      - name: Prepara il ramo delle bozze
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          aperte=$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')
+          if [ "$aperte" != "0" ]; then
+            # c'è già una pull request da approvare: si aggiungono lì i nuovi articoli
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            if ! git merge --no-edit origin/main; then
+              echo "::error::Il ramo $BRANCH è in conflitto con main: va sistemato a mano."
+              exit 1
+            fi
+          else
+            git checkout -B "$BRANCH" origin/main
+          fi
+
+      - name: Crea le bozze degli articoli
+        env:
+          FEEDFRAMER_API_KEY: ${{ secrets.FEEDFRAMER_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ESCLUDI: ${{ inputs.escludi }}
+          LIMITE: ${{ inputs.limite }}
+        run: |
+          args=(--report "$RUNNER_TEMP/report.md")
+          if [ -n "$ESCLUDI" ]; then args+=(--escludi "$ESCLUDI"); fi
+          if [ -n "$LIMITE" ]; then args+=(--limite "$LIMITE"); fi
+          python scripts/instagram_articoli.py "${args[@]}"
+
+      - name: Apri o aggiorna la pull request
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nessuna novità: niente da proporre."
+            exit 0
+          fi
+          git commit -m "Bozze articoli da Instagram ($(date -u +%Y-%m-%d))"
+          git push -f origin "$BRANCH"
+          aperte=$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')
+          if [ "$aperte" = "0" ]; then
+            gh pr create --base main --head "$BRANCH" \
+              --title "Nuovi articoli da Instagram – da approvare" \
+              --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh pr comment "$BRANCH" --body-file "$RUNNER_TEMP/report.md"
+          fi
