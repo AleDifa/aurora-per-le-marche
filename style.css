@@ -694,8 +694,7 @@ h2 em {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22rem;   /* browser vecchi */
-  font-size: 160cqw;  /* seme grande quasi quanto la carta */
+  font-size: 125cqw;  /* seme in trasparenza dietro la foto */
   line-height: 1;
   opacity: 0.09;
   pointer-events: none;
@@ -1309,14 +1308,18 @@ h2 em {
 
 .conosciamoci-header {
   margin-bottom: 48px;
+  text-align: center;
 }
 
+/* Contatto del referente sopra, modulo di adesione sotto */
 .conosciamoci-layout {
   display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: 64px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  max-width: 760px;
+  margin: 0 auto;
 }
+.contatto-referente { text-align: center; }
 
 .conosciamoci-text p {
   margin-bottom: 20px;
@@ -1789,11 +1792,7 @@ h2 em {
   gap: 1.25rem;
   max-width: 1200px;
   margin: 3rem auto 0;
-  padding: 2.5rem;
-  background: #fff;
-  border: 1px solid rgba(37, 99, 199, 0.15);
-  border-radius: var(--radius-section);
-  box-shadow: var(--shadow-card);
+  padding: 0; /* niente box: testo e bottoni direttamente sulla pagina */
   text-align: center;
 }
 .partecipa-banner h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--ink); }
@@ -1816,12 +1815,7 @@ h2 em {
   max-width: 1200px;
   margin: 0 auto;
 }
-.attivita-card {
-  padding: 2rem;
-  background: var(--soft);
-  border: 1px solid rgba(17, 24, 39, 0.06);
-  border-radius: var(--radius-card);
-}
+.attivita-card { padding: 0; } /* niente box: solo titolo e testo */
 .attivita-card h4 { margin-bottom: 0.6rem; font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--ink); }
 .attivita-card p,
 .attivita-card li { color: var(--ink-2); line-height: 1.7; }

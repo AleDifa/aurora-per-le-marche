@@ -133,7 +133,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 
   <!-- Stile -->
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=12">
 
   <!-- Fix mobile (Instagram in-app browser incluso) -->
   <style>
@@ -200,7 +200,7 @@
 
     @media (max-width: 900px) {
       /* Padding eccessivi su schermi piccoli */
-      .partecipa-banner, .form-container { padding: 1.25rem !important; }
+      .form-container { padding: 1.25rem !important; }
     }
   </style>
 </head>
@@ -285,8 +285,9 @@
 
 <!-- VALORI / AMBITI PROGRAMMATICI -->
 <section id="valori" aria-labelledby="valori-title">
-  <div class="section-header">
-    <h2 id="valori-title" class="valori-kicker">I nostri 3 valori cardine</h2>
+  <div class="section-head">
+    <div class="section-label" aria-hidden="true">In cosa crediamo</div>
+    <h2 id="valori-title">I nostri 3 valori <em>cardine</em></h2>
   </div>
 
   <div class="valori-grid">
@@ -620,8 +621,6 @@
             Contatta un referente dell'associazione
           </a>
         </div>
-
-        <hr style="margin: 28px 0; border: none; border-top: 1px solid #e0e0e0;">
       </div>
 
       <!-- Colonna modulo -->
@@ -678,6 +677,40 @@
 <hr class="section-divider">
 
 
+<!-- LIVE YOUTUBE -->
+<section id="live" aria-labelledby="live-title">
+  <div class="live-header">
+    <div class="section-label" aria-hidden="true">Su YouTube</div>
+    <h2 id="live-title">Le nostre <em>Live</em></h2>
+  </div>
+
+  <div class="live-banner">
+    <div class="live-text">
+      <div class="live-badge">Canale YouTube</div>
+      <h3>Dibattiti in diretta con <em>ospiti e protagonisti</em> della politica</h3>
+      <p>
+        Il canale Aurora per le Marche è lo spazio dove invitiamo ospiti di diversa estrazione — politici, esperti, rappresentanti della società civile — per un dialogo autentico sui temi che riguardano le Marche e l'Italia.
+      </p>
+      <p class="live-curatore">
+        Il responsabile del canale è <strong>Roberto Palumbo</strong>, presidente dell'associazione, che lo cura e lo gestisce.
+      </p>
+
+      <a href="https://www.youtube.com/@AuroraPerLeMarche/streams"
+         target="_blank" rel="noopener noreferrer"
+         class="btn-youtube"
+         aria-label="Guarda le live di Aurora per le Marche su YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+        Guarda le Live
+      </a>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+
 <!-- FAQ -->
 <section id="faq" aria-labelledby="faq-title">
   <div class="section-head">
@@ -709,40 +742,6 @@
       <summary>Che rapporto c'è tra Aurora per le Marche e Spazio Pubblico?</summary>
       <p>Aurora per le Marche aderisce a Spazio Pubblico ed è il suo riferimento nelle Marche; l'adesione è stata presentata ad Ancona nel novembre 2026 con Pina Picierno.</p>
     </details>
-  </div>
-</section>
-
-<hr class="section-divider">
-
-
-<!-- LIVE YOUTUBE -->
-<section id="live" aria-labelledby="live-title">
-  <div class="live-header">
-    <div class="section-label" aria-hidden="true">Su YouTube</div>
-    <h2 id="live-title">Le nostre <em>Live</em></h2>
-  </div>
-
-  <div class="live-banner">
-    <div class="live-text">
-      <div class="live-badge">Canale YouTube</div>
-      <h3>Dibattiti in diretta con <em>ospiti e protagonisti</em> della politica</h3>
-      <p>
-        Il canale Aurora per le Marche è lo spazio dove invitiamo ospiti di diversa estrazione — politici, esperti, rappresentanti della società civile — per un dialogo autentico sui temi che riguardano le Marche e l'Italia.
-      </p>
-      <p class="live-curatore">
-        Il responsabile del canale è <strong>Roberto Palumbo</strong>, presidente dell'associazione, che lo cura e lo gestisce.
-      </p>
-
-      <a href="https://www.youtube.com/@AuroraPerLeMarche/streams"
-         target="_blank" rel="noopener noreferrer"
-         class="btn-youtube"
-         aria-label="Guarda le live di Aurora per le Marche su YouTube">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-        </svg>
-        Guarda le Live
-      </a>
-    </div>
   </div>
 </section>
 
