@@ -456,7 +456,7 @@ def pagina_articolo(art: Articolo, p: dict, data_post: dt.date, slug_file: str,
   <main id="contenuto">
   <article class="article-wrap">
     <header class="article-hero">
-      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> » <a href="../rassegna-stampa.html">Rassegna stampa</a> » Articolo</nav>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a> » <a href="../rassegna-stampa.html">Rassegna Stampa</a> » Articolo</nav>
       <h1>{esc(art.titolo)}</h1>
       <h2 class="article-sub">{esc(art.sottotitolo)}</h2>
       <p class="article-meta"><time datetime="{data_post.isoformat()}">{data_italiana(data_post)}</time> · Dal profilo Instagram di Aurora per le Marche</p>
@@ -470,7 +470,7 @@ def pagina_articolo(art: Articolo, p: dict, data_post: dt.date, slug_file: str,
     {nota}
 
     <p class="article-source"><a href="{esc(p.get('permalink') or 'https://www.instagram.com/aurora_per_le_marche')}" target="_blank" rel="noopener noreferrer">Guarda il post originale su Instagram »</a></p>
-    <a class="article-back" href="../rassegna-stampa.html">« Torna alla rassegna stampa</a>
+    <a class="article-back" href="../rassegna-stampa.html">« Torna alla Rassegna Stampa</a>
   </article>
   </main>
 

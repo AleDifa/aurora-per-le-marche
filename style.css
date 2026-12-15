@@ -578,9 +578,9 @@ h2 em {
 .card-front::after {
   content: '↻';
   position: absolute;
-  top: 12px;
-  right: 16px;
-  font-size: 1.05rem;
+  top: 10px;
+  right: 14px;
+  font-size: 2.1rem;
   line-height: 1;
   color: var(--muted);
 }
