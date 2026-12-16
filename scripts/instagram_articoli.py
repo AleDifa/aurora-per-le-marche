@@ -477,7 +477,7 @@ def pagina_articolo(art: Articolo, p: dict, data_post: dt.date, slug_file: str,
   <!-- CONTATTI -->
   {piede}
 
-  <script src="../main.js?v=4" defer></script>
+  <script src="../main.js?v=5" defer></script>
 </body>
 </html>
 """

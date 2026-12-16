@@ -1,6 +1,6 @@
 // ==========================================================
 // AURORA PER LE MARCHE – main.js
-// Unico script per tutte le pagine: <script src="main.js?v=4" defer></script>
+// Unico script per tutte le pagine: <script src="main.js?v=5" defer></script>
 // Ogni blocco si attiva solo se nella pagina c'è l'elemento che gli serve.
 // ==========================================================
 (function () {
@@ -68,15 +68,29 @@
   var formBtn = document.getElementById('form-btn');
 
   if (consent && formBtn) {
+    var iframe = document.getElementById('modulo-iframe');
+    var wrap = document.getElementById('modulo-wrapper');
+    var loading = document.getElementById('modulo-loading');
+
+    // Google si contatta solo dopo il consenso (la spunta), ma da quel momento
+    // il modulo inizia subito a caricarsi in background: al clic è già pronto o quasi.
+    function preloadForm() {
+      if (iframe.getAttribute('src')) return;
+      iframe.addEventListener('load', function () {
+        if (loading) loading.hidden = true;
+        iframe.style.visibility = 'visible';
+      }, { once: true });
+      iframe.src = iframe.dataset.src;
+    }
+
     consent.addEventListener('change', function () {
       formBtn.disabled = !consent.checked;
+      if (consent.checked) preloadForm();
     });
 
     formBtn.addEventListener('click', function () {
       if (!consent.checked) return;
-      var iframe = document.getElementById('modulo-iframe');
-      var wrap = document.getElementById('modulo-wrapper');
-      if (!iframe.getAttribute('src')) iframe.src = iframe.dataset.src; // carica Google solo ora
+      preloadForm();
       wrap.hidden = false;
       wrap.scrollIntoView({ behavior: 'smooth' });
     });

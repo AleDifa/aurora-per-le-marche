@@ -654,10 +654,13 @@
 
     <!-- Modulo Google (nascosto, si carica solo dopo il clic) -->
     <div id="modulo-wrapper" hidden style="margin-top:40px; text-align:center;">
+      <p id="modulo-loading" role="status" style="font-family:'Jost',sans-serif; font-size:0.95rem; color:#be185d; margin:0 0 16px;">
+        Caricamento del modulo in corso…
+      </p>
       <iframe id="modulo-iframe"
               data-src="https://docs.google.com/forms/d/e/1FAIpQLSfxn-CCdgl1MxD0f9iRr97fZAHCtC05N9QMcbcpJ4z1-PZbXw/viewform?embedded=true"
               title="Modulo di adesione Aurora per le Marche"
-              style="width:100%; max-width:640px; height:1865px; border:0;">
+              style="width:100%; max-width:640px; height:1865px; border:0; visibility:hidden;">
         Caricamento…
       </iframe>
       <p style="font-size:0.8rem; color:#6b7280;">
@@ -861,7 +864,7 @@
   </div>
 </dialog>
 
-<script src="main.js?v=4" defer></script>
+<script src="main.js?v=5" defer></script>
 
 </body>
 </html>
